@@ -92,45 +92,54 @@ List<ListenRound> makeListenGame(List<Sample> samples, Knowledge kb, Random rand
     for (final s in samples)
       if (kb.of(s.id).signs.isNotEmpty && !hardToSee.contains(s.id)) s
   ];
-  return [
-    for (final answer in (deck ?? Deck()).deal(askable, random, rounds))
-      ListenRound(answer, _photoChoices(answer, samples, random))
-  ];
+  final pack = deck ?? Deck();
+  final answers = pack.deal(askable, random, rounds);
+  final onScreen = {for (final a in answers) a.file}; // no photo twice in one game
+  return [for (final a in answers) ListenRound(a, _photoChoices(a, samples, random, pack.seen, onScreen))];
 }
 
-List<Sample> _photoChoices(Sample answer, List<Sample> all, Random random) {
+List<Sample> _photoChoices(Sample answer, List<Sample> all, Random random, SeenPhotos seen, Set<String> onScreen) {
   final looks = looksOf(answer.id);
   final others = <String, List<Sample>>{};
   for (final s in all) {
-    if (s.id != answer.id && looks.intersection(looksOf(s.id)).isEmpty) (others[s.id] ??= []).add(s);
+    if (s.id != answer.id && !onScreen.contains(s.file) && looks.intersection(looksOf(s.id)).isEmpty) {
+      (others[s.id] ??= []).add(s);
+    }
   }
   final ids = others.keys.toList()..shuffle(random);
-  return [answer, for (final id in ids.take(3)) others[id]![random.nextInt(others[id]!.length)]]..shuffle(random);
+  final wrong = [for (final id in ids.take(3)) seen.pick(others[id]!, random)];
+  onScreen.addAll(wrong.map((s) => s.file));
+  return [answer, ...wrong]..shuffle(random);
 }
 
-/// "Healthy or Sick?": an endless line of leaves, half of them healthy on average.
-/// No photo comes back until the others of its kind have been seen.
+/// "Healthy or Sick?": an endless line of leaves, half of them healthy on average and never
+/// more than two of a kind in a row. No photo comes back until the others of its kind have been seen, also across rounds.
 class QuickDeal {
   final List<Sample> _healthy, _sick;
   final Random _random;
-  final _healthyLeft = <Sample>[], _sickLeft = <Sample>[];
+  final SeenPhotos _seen;
 
-  QuickDeal(List<Sample> samples, Knowledge kb, this._random)
-      : _healthy = samples.where((s) => kb.of(s.id).kind == 'healthy').toList(),
+  QuickDeal(List<Sample> samples, Knowledge kb, this._random, [SeenPhotos? seen])
+      : _seen = seen ?? SeenPhotos(),
+        _healthy = samples.where((s) => kb.of(s.id).kind == 'healthy').toList(),
         _sick = samples.where((s) => kb.of(s.id).kind != 'healthy').toList();
 
+  bool? _kind; // was the last leaf healthy?
+  var _inARow = 0;
+
   Sample next() {
-    final healthy = _random.nextBool();
-    final left = healthy ? _healthyLeft : _sickLeft;
-    if (left.isEmpty) left.addAll([...(healthy ? _healthy : _sick)]..shuffle(_random));
-    return left.removeLast();
+    var healthy = _random.nextBool();
+    if (_inARow == 2 && healthy == _kind) healthy = !healthy;
+    _inARow = healthy == _kind ? _inARow + 1 : 1;
+    _kind = healthy;
+    return _seen.pick(healthy ? _healthy : _sick, _random);
   }
 }
 
 /// "Zoom Mystery": 100 points for an instant right answer, 20 once the whole leaf is showing.
 int zoomPoints(double zoomedOut) => (100 - 80 * zoomedOut.clamp(0, 1)).round();
 
-/// Conditions whose name says what the eye sees, so pairs can be found without being an expert.
+/// Conditions that can be told apart by eye, so pairs can be found without being an expert.
 const memoryPool = [
   'rose__black_spot',
   'rose__rust',
@@ -139,18 +148,31 @@ const memoryPool = [
   'rose__mosaic_virus',
   'rose__healthy',
   'citrus__leaf_curl',
+  'citrus__canker',
+  'citrus__pest_damage',
+  'citrus__healthy',
   'money_plant__yellow_leaf',
   'money_plant__healthy',
   'mango__die_back',
   'mango__cutting_weevil',
   'mango__sooty_mould',
+  'mango__anthracnose',
+  'mango__healthy',
+  'hibiscus__healthy',
 ];
 
-/// Two of the pool that are too easy to mix up are never in the same game.
-const _mixUps = [
+/// Look-alikes: no two from one of these groups are ever in the same game.
+const memoryMixUps = [
   {'rose__powdery_mildew', 'mango__sooty_mould'},
-  {'rose__insect_damage', 'mango__cutting_weevil'},
+  {'rose__insect_damage', 'mango__cutting_weevil', 'citrus__pest_damage'},
+  {'citrus__leaf_curl', 'citrus__pest_damage'},
+  {'rose__black_spot', 'citrus__canker', 'mango__anthracnose'},
+  {'mango__anthracnose', 'mango__cutting_weevil'},
+  {'mango__healthy', 'citrus__healthy'},
+  {'rose__healthy', 'hibiscus__healthy'},
 ];
+
+bool _tellsApart(String id, List<String> hand) => !memoryMixUps.any((m) => m.contains(id) && m.any(hand.contains));
 
 class MemoryCard {
   final Sample sample;
@@ -161,33 +183,56 @@ class MemoryCard {
 }
 
 /// "Memory Match": a shuffled photo card and name card for each of [pairs] conditions.
-List<MemoryCard> makeMemory(List<Sample> samples, Random random, {int pairs = 6}) {
-  final picked = <String>[];
-  for (final id in [...memoryPool]..shuffle(random)) {
-    if (picked.length == pairs) break;
-    if (!_mixUps.any((m) => m.contains(id) && m.any(picked.contains))) picked.add(id);
-  }
-  final cards = <MemoryCard>[];
-  for (final id in picked) {
-    final own = samples.where((s) => s.id == id).toList();
-    final sample = own[random.nextInt(own.length)];
-    cards
-      ..add(MemoryCard(sample, true))
-      ..add(MemoryCard(sample, false));
-  }
-  return cards..shuffle(random);
+List<MemoryCard> makeMemory(List<Sample> samples, Random random, {int pairs = 6, Deck? deck}) {
+  final pool = samples.where((s) => memoryPool.contains(s.id)).toList();
+  final leaves = (deck ?? Deck()).deal(pool, random, pairs, fits: _tellsApart);
+  return [
+    for (final s in leaves) ...[MemoryCard(s, true), MemoryCard(s, false)]
+  ]..shuffle(random);
 }
 
-/// Hands out a quiz's leaves like a pack of cards: a game never asks about a condition that was
-/// in the game before it, and a condition comes back only after the others have had their turn,
-/// then with another photo. The pack is saved on the phone, so closing the app does not start it over.
+/// Remembers when each photo was last shown, in any of the games, so the next one picked is
+/// always the one seen longest ago. Saved on the phone, so closing the app does not start it over.
+class SeenPhotos {
+  final Map<String, int> _when = {}; // photo file -> when it was last shown, higher is later
+  int _clock = 0;
+  File? _file;
+
+  Future<void> load([Directory? folder]) async {
+    try {
+      _file = File('${(folder ?? await getApplicationDocumentsDirectory()).path}/seen_photos.json');
+      if (await _file!.exists()) {
+        _when.addAll(Map<String, int>.from(jsonDecode(await _file!.readAsString()) as Map));
+        _clock = _when.values.fold<int>(0, (a, b) => max(a, b));
+      }
+    } catch (_) {
+      // unreadable file: start again
+    }
+  }
+
+  /// One of [from] that was never shown, otherwise the one shown longest ago.
+  Sample pick(List<Sample> from, Random random) {
+    final oldest = from.map((s) => _when[s.file] ?? 0).reduce((a, b) => min(a, b));
+    final choice = from.where((s) => (_when[s.file] ?? 0) == oldest).toList();
+    final picked = choice[random.nextInt(choice.length)];
+    _when[picked.file] = ++_clock;
+    try {
+      _file?.writeAsStringSync(jsonEncode(_when));
+    } catch (_) {}
+    return picked;
+  }
+}
+
+/// Hands out a game's conditions like a pack of cards: a game never repeats a condition that was
+/// in the game before it, and a condition comes back only after the others have had their turn.
+/// The pack is saved on the phone too.
 class Deck {
   final String name; // of the file it is saved in
-  Deck([this.name = 'deck']);
+  final SeenPhotos seen; // decides which photo of a condition is shown
+  Deck([this.name = 'deck', SeenPhotos? seen]) : seen = seen ?? SeenPhotos();
 
   List<String> _left = []; // conditions still waiting for their turn, next one first
   List<String> _last = []; // conditions of the previous game
-  Map<String, int> _turns = {}; // per condition, counts on to its next photo
   File? _file;
 
   Future<void> load([Directory? folder]) async {
@@ -197,38 +242,44 @@ class Deck {
         final j = jsonDecode(await _file!.readAsString()) as Map<String, dynamic>;
         _left = (j['left'] as List).cast<String>().toList();
         _last = (j['last'] as List).cast<String>().toList();
-        _turns = Map<String, int>.from(j['turns'] as Map? ?? {});
       }
     } catch (_) {
       // unreadable file: start a new pack
     }
   }
 
-  List<Sample> deal(List<Sample> samples, Random random, int count) {
+  /// [count] leaves of different conditions. [fits] can keep look-alikes out of one game.
+  List<Sample> deal(List<Sample> samples, Random random, int count,
+      {bool Function(String id, List<String> hand)? fits}) {
     final photos = <String, List<Sample>>{};
     for (final s in samples) {
       (photos[s.id] ??= []).add(s);
     }
-    final hand = _left.where(photos.containsKey).take(count).toList();
-    _left.removeWhere(hand.contains);
+    final hand = <String>[];
+    void take(Iterable<String> from) {
+      for (final id in from) {
+        if (hand.length == count) return;
+        if (!hand.contains(id) && (fits == null || fits(id, hand))) hand.add(id);
+      }
+    }
+
+    take(_left.where(photos.containsKey));
+    // passed over as look-alikes: they stay at the front for the next game
+    final waiting = _left.where((id) => photos.containsKey(id) && !hand.contains(id)).toList();
     if (hand.length < count) {
       // The pack is used up: shuffle a new one, keeping the previous game's conditions for later.
-      final fresh = photos.keys.where((f) => !hand.contains(f)).toList()..shuffle(random);
-      final next = fresh.where((f) => !_last.contains(f)).take(count - hand.length).toList();
-      hand.addAll(next);
-      _left = fresh.where((f) => !next.contains(f)).toList();
+      final fresh = photos.keys.where((id) => !hand.contains(id) && !waiting.contains(id)).toList()..shuffle(random);
+      take(fresh.where((id) => !_last.contains(id)));
+      take(fresh); // only when the others were not enough
+      _left = [...waiting, ...fresh.where((id) => !hand.contains(id))];
+    } else {
+      _left = waiting;
     }
     _last = hand;
-    final leaves = <Sample>[];
-    for (final id in hand) {
-      final own = photos[id]!;
-      final turn = _turns.update(id, (t) => t + 1, ifAbsent: () => random.nextInt(own.length));
-      leaves.add(own[turn % own.length]);
-    }
     try {
-      _file?.writeAsStringSync(jsonEncode({'left': _left, 'last': _last, 'turns': _turns}));
+      _file?.writeAsStringSync(jsonEncode({'left': _left, 'last': _last}));
     } catch (_) {}
-    return leaves;
+    return [for (final id in hand) seen.pick(photos[id]!, random)];
   }
 }
 

@@ -48,8 +48,7 @@ class _SampleScreenState extends State<SampleScreen> {
         child: FutureBuilder<List<Sample>>(
           future: _samples,
           builder: (_, snap) {
-            final shown = <String>{}; // one photo of each condition is enough here
-            final samples = (snap.data ?? const <Sample>[]).where((s) => shown.add(s.id)).toList();
+            final samples = snap.data ?? const <Sample>[];
             return CustomScrollView(slivers: [
               SliverPadding(
                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),

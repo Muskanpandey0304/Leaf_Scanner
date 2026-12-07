@@ -50,7 +50,7 @@ void main() {
   List<Sample> play(Deck deck, Random random) =>
       makeGame(samples, kb, random, deck: deck).map((r) => r.sample).toList();
 
-  test('the next game never repeats a condition, and no photo comes back for 8 games', () {
+  test('the next game never repeats a condition, and no photo comes back for 16 games', () {
     for (var seed = 0; seed < 300; seed++) {
       final random = Random(seed);
       final deck = Deck();
@@ -64,7 +64,7 @@ void main() {
         before = ids;
         shown.addAll(now);
       }
-      expect(shown.take(40).map((s) => s.file).toSet().length, 40, reason: 'seed $seed');
+      expect(shown.take(80).map((s) => s.file).toSet().length, 80, reason: 'seed $seed');
     }
   });
 
@@ -73,7 +73,9 @@ void main() {
     addTearDown(() => folder.deleteSync(recursive: true));
     final shown = <String>[];
     for (var game = 0; game < 8; game++) {
-      final deck = Deck(); // as after a restart
+      final seen = SeenPhotos(); // as after a restart
+      await seen.load(folder);
+      final deck = Deck('deck', seen);
       await deck.load(folder);
       shown.addAll(play(deck, Random(game)).map((s) => s.file));
     }
@@ -93,6 +95,28 @@ void main() {
           expect(looksOf(other.id).intersection(looksOf(r.answer.id)), isEmpty,
               reason: '${r.answer.id} next to ${other.id}');
         }
+      }
+    }
+  });
+
+  test('Healthy or Sick: never three of a kind in a row', () {
+    for (var seed = 0; seed < 300; seed++) {
+      final deal = QuickDeal(samples, kb, Random(seed));
+      final healthy = List.generate(60, (_) => kb.of(deal.next().id).kind == 'healthy');
+      for (var i = 2; i < healthy.length; i++) {
+        expect(healthy[i] == healthy[i - 1] && healthy[i] == healthy[i - 2], isFalse, reason: 'seed $seed, leaf $i');
+      }
+    }
+  });
+
+  test('Listen and Find: no photo appears twice in one game', () {
+    for (var seed = 0; seed < 300; seed++) {
+      final random = Random(seed);
+      final deck = Deck();
+      for (var game = 0; game < 40; game++) {
+        final shown = [for (final r in makeListenGame(samples, kb, random, deck: deck)) ...r.choices.map((s) => s.file)];
+        expect(shown.length, 20);
+        expect(shown.toSet().length, 20, reason: 'seed $seed, game $game');
       }
     }
   });
@@ -121,8 +145,43 @@ void main() {
         expect(cards.where(c.pairsWith).length, 1);
       }
       final ids = cards.map((c) => c.sample.id).toSet();
-      expect(ids.containsAll(['rose__powdery_mildew', 'mango__sooty_mould']), isFalse);
-      expect(ids.containsAll(['rose__insect_damage', 'mango__cutting_weevil']), isFalse);
+      expect(ids.length, 6);
+      for (final group in memoryMixUps) {
+        expect(ids.intersection(group).length, lessThanOrEqualTo(1), reason: '$group');
+      }
+    }
+  });
+
+  test('Memory Match: the next game has six other conditions, and photos are new for a long while', () {
+    for (var seed = 0; seed < 300; seed++) {
+      final random = Random(seed);
+      final deck = Deck();
+      var before = <String>{};
+      final photos = <String>[];
+      for (var game = 0; game < 30; game++) {
+        final cards = makeMemory(samples, random, deck: deck).where((c) => c.isPhoto).toList();
+        final ids = cards.map((c) => c.sample.id).toSet();
+        expect(ids.length, 6, reason: 'seed $seed, game $game');
+        expect(ids.intersection(before), isEmpty, reason: 'seed $seed, game $game');
+        before = ids;
+        photos.addAll(cards.map((c) => c.sample.file));
+      }
+      expect(photos.take(48).toSet().length, 48, reason: 'seed $seed');
+    }
+  });
+
+  test('a photo shown in one game is not the next one shown in another', () {
+    for (var seed = 0; seed < 100; seed++) {
+      final random = Random(seed);
+      final seen = SeenPhotos();
+      final shown = <String>[
+        ...makeGame(samples, kb, random, deck: Deck('a', seen)).map((r) => r.sample.file),
+        ...makeGame(samples, kb, random, deck: Deck('b', seen)).map((r) => r.sample.file),
+        ...makeMemory(samples, random, deck: Deck('c', seen)).where((c) => c.isPhoto).map((c) => c.sample.file),
+      ];
+      final quick = QuickDeal(samples, kb, random, seen);
+      shown.addAll(List.generate(20, (_) => quick.next().file));
+      expect(shown.toSet().length, shown.length, reason: 'seed $seed');
     }
   });
 

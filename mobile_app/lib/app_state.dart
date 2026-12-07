@@ -28,8 +28,13 @@ class AppState {
   final Speaker speaker = Speaker();
   /// One leaderboard per game, kept on this phone.
   final Map<GameId, Leaderboard> boards = {for (final g in GameId.values) g: Leaderboard(g.file)};
-  /// Which leaves each quiz game has not shown yet.
-  final Deck aiDeck = Deck(), listenDeck = Deck('deck_listen'), zoomDeck = Deck('deck_zoom');
+  /// When each leaf photo was last shown, shared by all the games.
+  final SeenPhotos seen = SeenPhotos();
+  /// Which conditions each game has not shown yet.
+  late final Deck aiDeck = Deck('deck', seen),
+      listenDeck = Deck('deck_listen', seen),
+      zoomDeck = Deck('deck_zoom', seen),
+      memoryDeck = Deck('deck_memory', seen);
   final Map<String, String> _voices; // language -> chosen phone voice name
 
   String? voiceFor(String lang) => _voices[lang];
@@ -90,7 +95,8 @@ class AppState {
     for (final board in state.boards.values) {
       await board.load();
     }
-    for (final deck in [state.aiDeck, state.listenDeck, state.zoomDeck]) {
+    await state.seen.load();
+    for (final deck in [state.aiDeck, state.listenDeck, state.zoomDeck, state.memoryDeck]) {
       await deck.load();
     }
     return state;

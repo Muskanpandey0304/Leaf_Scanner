@@ -60,7 +60,7 @@ class _MemoryGameScreenState extends State<MemoryGameScreen> {
   void _start() {
     _stopTimers();
     setState(() {
-      _cards = makeMemory(_samples, _random);
+      _cards = makeMemory(_samples, _random, deck: state.memoryDeck);
       _open.clear();
       _found.clear();
       _misses = 0;

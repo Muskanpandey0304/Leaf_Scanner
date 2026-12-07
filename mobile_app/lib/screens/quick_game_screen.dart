@@ -56,7 +56,7 @@ class _QuickGameScreenState extends State<QuickGameScreen> with SingleTickerProv
   }
 
   void _start() {
-    _deal = QuickDeal(_samples, state.kb, _random);
+    _deal = QuickDeal(_samples, state.kb, _random, state.seen);
     setState(() {
       _stage = _Stage.play;
       _right = _wrong = 0;

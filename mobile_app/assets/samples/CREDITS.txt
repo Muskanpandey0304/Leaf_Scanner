@@ -7,3 +7,7 @@ Sample leaf photos: resized copies from these datasets on Mendeley Data, licence
 - LLD: Lemon Leaf Disease Image Dataset for AI-Based Plant Health Detection. Md Al Amin. data.mendeley.com/datasets/9ywvpv3xtg
 - Mango Leaf Disease Identification Dataset: (MLDID). Md Mizanur Rahman, kowser ahmed kowser, Mohidul Islam and others. data.mendeley.com/datasets/jpwtpv2c4s
 - Epipremnum aureum (Money Plant Leaf) datasets. Jameer  Kotwal, Aarju Jain, Ramgopal Kashyap and others. data.mendeley.com/datasets/kd8hs7ch6t
+- A Citrus Fruits and Leaves Dataset for Detection and Classification of Citrus Diseases through Machine Learning. Hafiz Tayyab Rauf, Basharat Ali Saleem, M. Ikram Ullah Lali and others. data.mendeley.com/datasets/3f83gxmv57
+- BDLemonLeaf: Image Dataset of Healthy and Disease Lemon (Citrus limon) Leaves. Aritra Das, Md. Sajjad Hossain, Tuly Rahman and others. data.mendeley.com/datasets/643f5bbc2t
+- RoseLeafInsight: A High-Resolution Image Dataset for Rose Leaf Disease Recognition. Arnob Das Shacha, Sabbir Hossain Durjoy, Md Emon Shikder and others. data.mendeley.com/datasets/8chrjdxn79
+- Hibiscus Leaf Image Dataset: High-Resolution Collection of Healthy and Diseased Leaves. Rakib Hasan, Ferdous Hasan, Mehedi Hasan and others. data.mendeley.com/datasets/wwpxmwdd7v

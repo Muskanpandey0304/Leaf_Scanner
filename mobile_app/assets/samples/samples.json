@@ -608,5 +608,495 @@
    0.469,
    0.594
   ]
+ },
+ {
+  "file": "s62.jpg",
+  "id": "mango__healthy",
+  "source": "jpwtpv2c4s",
+  "original": "new_31479.jpg",
+  "focus": [
+   0.406,
+   0.625
+  ]
+ },
+ {
+  "file": "s63.jpg",
+  "id": "mango__healthy",
+  "source": "jpwtpv2c4s",
+  "original": "new_31287.jpg",
+  "focus": [
+   0.5,
+   0.5
+  ]
+ },
+ {
+  "file": "s64.jpg",
+  "id": "mango__healthy",
+  "source": "jpwtpv2c4s",
+  "original": "new_31505.jpg",
+  "focus": [
+   0.5,
+   0.406
+  ]
+ },
+ {
+  "file": "s65.jpg",
+  "id": "mango__anthracnose",
+  "source": "6dvpywm2m2",
+  "original": "new_15231.jpg",
+  "focus": [
+   0.562,
+   0.594
+  ]
+ },
+ {
+  "file": "s66.jpg",
+  "id": "mango__anthracnose",
+  "source": "6dvpywm2m2",
+  "original": "new_15487.jpg",
+  "focus": [
+   0.656,
+   0.531
+  ]
+ },
+ {
+  "file": "s67.jpg",
+  "id": "mango__powdery_mildew",
+  "source": "6dvpywm2m2",
+  "original": "new_19599.jpg",
+  "focus": [
+   0.562,
+   0.469
+  ]
+ },
+ {
+  "file": "s68.jpg",
+  "id": "mango__powdery_mildew",
+  "source": "6dvpywm2m2",
+  "original": "new_19682.jpg",
+  "focus": [
+   0.562,
+   0.312
+  ]
+ },
+ {
+  "file": "s69.jpg",
+  "id": "mango__sooty_mould",
+  "source": "6dvpywm2m2",
+  "original": "new_20515.jpg",
+  "focus": [
+   0.812,
+   0.219
+  ]
+ },
+ {
+  "file": "s70.jpg",
+  "id": "mango__sooty_mould",
+  "source": "6dvpywm2m2",
+  "original": "new_20543.jpg",
+  "focus": [
+   0.719,
+   0.5
+  ]
+ },
+ {
+  "file": "s71.jpg",
+  "id": "mango__die_back",
+  "source": "6dvpywm2m2",
+  "original": "new_17796.jpg",
+  "focus": [
+   0.375,
+   0.562
+  ]
+ },
+ {
+  "file": "s72.jpg",
+  "id": "mango__die_back",
+  "source": "jpwtpv2c4s",
+  "original": "new_30236.jpg",
+  "focus": [
+   0.5,
+   0.25
+  ]
+ },
+ {
+  "file": "s73.jpg",
+  "id": "mango__gall_midge",
+  "source": "6dvpywm2m2",
+  "original": "new_18478.jpg",
+  "focus": [
+   0.438,
+   0.156
+  ]
+ },
+ {
+  "file": "s74.jpg",
+  "id": "mango__gall_midge",
+  "source": "3xd9n7jpc8",
+  "original": "new_13263.jpg",
+  "focus": [
+   0.5,
+   0.5
+  ]
+ },
+ {
+  "file": "s75.jpg",
+  "id": "mango__cutting_weevil",
+  "source": "6dvpywm2m2",
+  "original": "new_16463.jpg",
+  "focus": [
+   0.66,
+   0.74
+  ]
+ },
+ {
+  "file": "s76.jpg",
+  "id": "mango__cutting_weevil",
+  "source": "6dvpywm2m2",
+  "original": "new_16863.jpg",
+  "focus": [
+   0.74,
+   0.33
+  ]
+ },
+ {
+  "file": "s77.jpg",
+  "id": "mango__bacterial_canker",
+  "source": "jpwtpv2c4s",
+  "original": "new_29625.jpg",
+  "focus": [
+   0.35,
+   0.52
+  ]
+ },
+ {
+  "file": "s78.jpg",
+  "id": "mango__bacterial_canker",
+  "source": "jpwtpv2c4s",
+  "original": "new_29635.jpg",
+  "focus": [
+   0.438,
+   0.438
+  ]
+ },
+ {
+  "file": "s79.jpg",
+  "id": "rose__healthy",
+  "source": "8chrjdxn79",
+  "original": "new_39982.jpg",
+  "focus": [
+   0.562,
+   0.375
+  ]
+ },
+ {
+  "file": "s80.jpg",
+  "id": "rose__healthy",
+  "source": "8jtfk9szbg",
+  "original": "new_50056.jpg",
+  "focus": [
+   0.25,
+   0.594
+  ]
+ },
+ {
+  "file": "s81.jpg",
+  "id": "rose__healthy",
+  "source": "8jtfk9szbg",
+  "original": "new_49650.jpg",
+  "focus": [
+   0.156,
+   0.156
+  ]
+ },
+ {
+  "file": "s82.jpg",
+  "id": "rose__black_spot",
+  "source": "8jtfk9szbg",
+  "original": "new_45016.jpg",
+  "focus": [
+   0.469,
+   0.625
+  ]
+ },
+ {
+  "file": "s83.jpg",
+  "id": "rose__black_spot",
+  "source": "8jtfk9szbg",
+  "original": "new_45613.jpg",
+  "focus": [
+   0.344,
+   0.5
+  ]
+ },
+ {
+  "file": "s84.jpg",
+  "id": "rose__rust",
+  "source": "8jtfk9szbg",
+  "original": "new_54953.jpg",
+  "focus": [
+   0.844,
+   0.781
+  ]
+ },
+ {
+  "file": "s85.jpg",
+  "id": "rose__rust",
+  "source": "8jtfk9szbg",
+  "original": "new_55321.jpg",
+  "focus": [
+   0.562,
+   0.562
+  ]
+ },
+ {
+  "file": "s86.jpg",
+  "id": "rose__powdery_mildew",
+  "source": "8jtfk9szbg",
+  "original": "new_53209.jpg",
+  "focus": [
+   0.28,
+   0.55
+  ]
+ },
+ {
+  "file": "s87.jpg",
+  "id": "rose__powdery_mildew",
+  "source": "8jtfk9szbg",
+  "original": "new_53545.jpg",
+  "focus": [
+   0.812,
+   0.156
+  ]
+ },
+ {
+  "file": "s88.jpg",
+  "id": "rose__insect_damage",
+  "source": "8jtfk9szbg",
+  "original": "new_51590.jpg",
+  "focus": [
+   0.594,
+   0.5
+  ]
+ },
+ {
+  "file": "s89.jpg",
+  "id": "rose__insect_damage",
+  "source": "8jtfk9szbg",
+  "original": "new_52334.jpg",
+  "focus": [
+   0.66,
+   0.46
+  ]
+ },
+ {
+  "file": "s90.jpg",
+  "id": "rose__mosaic_virus",
+  "source": "8jtfk9szbg",
+  "original": "new_54571.jpg",
+  "focus": [
+   0.34,
+   0.52
+  ]
+ },
+ {
+  "file": "s91.jpg",
+  "id": "rose__mosaic_virus",
+  "source": "8jtfk9szbg",
+  "original": "new_53981.jpg",
+  "focus": [
+   0.5,
+   0.469
+  ]
+ },
+ {
+  "file": "s92.jpg",
+  "id": "rose__downy_mildew",
+  "source": "8jtfk9szbg",
+  "original": "new_45989.jpg",
+  "focus": [
+   0.46,
+   0.56
+  ]
+ },
+ {
+  "file": "s93.jpg",
+  "id": "rose__downy_mildew",
+  "source": "8jtfk9szbg",
+  "original": "new_46188.jpg",
+  "focus": [
+   0.656,
+   0.312
+  ]
+ },
+ {
+  "file": "s94.jpg",
+  "id": "citrus__healthy",
+  "source": "9ywvpv3xtg",
+  "original": "new_11562.jpg",
+  "focus": [
+   0.406,
+   0.406
+  ]
+ },
+ {
+  "file": "s95.jpg",
+  "id": "citrus__healthy",
+  "source": "9ywvpv3xtg",
+  "original": "new_11686.jpg",
+  "focus": [
+   0.5,
+   0.25
+  ]
+ },
+ {
+  "file": "s96.jpg",
+  "id": "citrus__healthy",
+  "source": "9ywvpv3xtg",
+  "original": "new_11239.jpg",
+  "focus": [
+   0.594,
+   0.281
+  ]
+ },
+ {
+  "file": "s97.jpg",
+  "id": "citrus__canker",
+  "source": "9ywvpv3xtg",
+  "original": "new_9631.jpg",
+  "focus": [
+   0.469,
+   0.438
+  ]
+ },
+ {
+  "file": "s98.jpg",
+  "id": "citrus__canker",
+  "source": "3f83gxmv57",
+  "original": "new_1864.jpg",
+  "focus": [
+   0.58,
+   0.48
+  ]
+ },
+ {
+  "file": "s99.jpg",
+  "id": "citrus__greening",
+  "source": "643f5bbc2t",
+  "original": "new_4403.jpg",
+  "focus": [
+   0.312,
+   0.531
+  ]
+ },
+ {
+  "file": "s100.jpg",
+  "id": "citrus__greening",
+  "source": "9ywvpv3xtg",
+  "original": "new_11064.jpg",
+  "focus": [
+   0.375,
+   0.375
+  ]
+ },
+ {
+  "file": "s101.jpg",
+  "id": "citrus__leaf_curl",
+  "source": "643f5bbc2t",
+  "original": "new_3909.jpg",
+  "focus": [
+   0.438,
+   0.531
+  ]
+ },
+ {
+  "file": "s102.jpg",
+  "id": "citrus__leaf_curl",
+  "source": "643f5bbc2t",
+  "original": "new_3697.jpg",
+  "focus": [
+   0.5,
+   0.469
+  ]
+ },
+ {
+  "file": "s103.jpg",
+  "id": "citrus__pest_damage",
+  "source": "9ywvpv3xtg",
+  "original": "new_9895.jpg",
+  "focus": [
+   0.54,
+   0.44
+  ]
+ },
+ {
+  "file": "s104.jpg",
+  "id": "citrus__pest_damage",
+  "source": "9ywvpv3xtg",
+  "original": "new_10337.jpg",
+  "focus": [
+   0.68,
+   0.74
+  ]
+ },
+ {
+  "file": "s105.jpg",
+  "id": "hibiscus__healthy",
+  "source": "5bzy89brkv",
+  "original": "new_821.jpg",
+  "focus": [
+   0.5,
+   0.5
+  ]
+ },
+ {
+  "file": "s106.jpg",
+  "id": "hibiscus__healthy",
+  "source": "wwpxmwdd7v",
+  "original": "new_1524.jpg",
+  "focus": [
+   0.469,
+   0.5
+  ]
+ },
+ {
+  "file": "s107.jpg",
+  "id": "money_plant__healthy",
+  "source": "kd8hs7ch6t",
+  "original": "new_38349.jpg",
+  "focus": [
+   0.75,
+   0.188
+  ]
+ },
+ {
+  "file": "s108.jpg",
+  "id": "money_plant__healthy",
+  "source": "kd8hs7ch6t",
+  "original": "new_38047.jpg",
+  "focus": [
+   0.656,
+   0.625
+  ]
+ },
+ {
+  "file": "s109.jpg",
+  "id": "money_plant__yellow_leaf",
+  "source": "kd8hs7ch6t",
+  "original": "new_39518.jpg",
+  "focus": [
+   0.75,
+   0.344
+  ]
+ },
+ {
+  "file": "s110.jpg",
+  "id": "money_plant__yellow_leaf",
+  "source": "kd8hs7ch6t",
+  "original": "new_39505.jpg",
+  "focus": [
+   0.25,
+   0.25
+  ]
  }
 ]
