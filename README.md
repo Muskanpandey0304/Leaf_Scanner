@@ -5,11 +5,12 @@ Take a photo of a leaf and Leaf Scanner tells you which plant it is, whether it 
 The app covers **38 plants and 155 conditions** (119 diseases and pests, and 36 healthy-leaf classes). It also recognises leaves and photos it does not know, and it is available in **English, Hindi (हिन्दी) and Marathi (मराठी)**.
 
 <p align="center">
-  <img src="docs/screenshots/app_high_confidence.png" width="260" alt="Leaf Scanner result: Likely apple scab, confidence High (99%), with symptoms, treatment and prevention advice">
-  &nbsp;&nbsp;
-  <img src="docs/screenshots/app_medium_confidence.png" width="260" alt="Leaf Scanner result: Possibly coffee leaf rust, confidence Medium (50%), with a lower-reliability warning and a prompt to retake the photo">
+  <img src="docs/screenshots/home.png" width="200" alt="Home screen with buttons to take a photo or choose one from the gallery, and links to Leaf Academy, Leaf-dex and a sample leaf">
+  <img src="docs/screenshots/result_english.png" width="200" alt="Result in English: anthracnose on a mango leaf, confidence High (99%), with the cause and a checklist of what to do">
+  <img src="docs/screenshots/result_marathi.png" width="200" alt="Result in Marathi, light theme: rust on a rose leaf, confidence 98%, with the cause and a checklist of what to do">
+  <img src="docs/screenshots/leaf_academy.png" width="200" alt="Leaf Academy screen listing five games: Beat the AI, Listen and Find, Healthy or Sick?, Zoom Mystery and Memory Match">
 </p>
-<p align="center"><sub>Left: a confident result. Right: a medium-confidence result. These screenshots show an earlier design of the app.</sub></p>
+<p align="center"><sub>Home, a result in English, a result in Marathi (light theme) and Leaf Academy. These pictures were rendered from the app's screens on a computer, using the model's real answers for two of the sample leaves.</sub></p>
 
 ---
 
