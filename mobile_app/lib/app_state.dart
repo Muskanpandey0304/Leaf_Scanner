@@ -1,12 +1,19 @@
+import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/widgets.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:path_provider/path_provider.dart';
 
 import 'classifier.dart';
+import 'game.dart';
 import 'history_store.dart';
 import 'models.dart';
+import 'speaker.dart';
 import 'strings.dart';
+
+/// Lets a screen know when the one on top of it is closed.
+final RouteObserver<ModalRoute<void>> routeObserver = RouteObserver<ModalRoute<void>>();
 
 /// Everything the screens share: the model, knowledge base, scan history and language.
 class AppState {
@@ -14,17 +21,40 @@ class AppState {
   final Map<String, Knowledge> _kbs;
   final HistoryStore history;
   final Strings ui;
-  AppState(this.classifier, this._kbs, this.history, this.ui);
+  AppState(this.classifier, this._kbs, this.history, this.ui, [Map<String, String>? voices])
+      : _voices = voices ?? {};
 
-  /// Plant chosen with the plant picker; null means auto-detect.
-  String? selectedCrop;
+  /// Reads results aloud with the phone's text-to-speech voice.
+  final Speaker speaker = Speaker();
+  /// One leaderboard per game, kept on this phone.
+  final Map<GameId, Leaderboard> boards = {for (final g in GameId.values) g: Leaderboard(g.file)};
+  /// Which leaves each quiz game has not shown yet.
+  final Deck aiDeck = Deck(), listenDeck = Deck('deck_listen'), zoomDeck = Deck('deck_zoom');
+  final Map<String, String> _voices; // language -> chosen phone voice name
+
+  String? voiceFor(String lang) => _voices[lang];
+
+  Future<void> setVoice(String lang, String? name) async {
+    if (name == null) {
+      _voices.remove(lang);
+    } else {
+      _voices[lang] = name;
+    }
+    try {
+      final dir = await getApplicationDocumentsDirectory();
+      await File('${dir.path}/voices.json').writeAsString(jsonEncode(_voices));
+    } catch (_) {}
+  }
 
   String get lang => ui.lang;
+  /// Tells open screens that the language changed.
+  late final ValueNotifier<String> language = ValueNotifier(ui.lang);
   Knowledge get kb => _kbs[ui.lang] ?? _kbs['en']!;
   String t(String key, [Map<String, String> args = const {}]) => ui.t(key, args);
 
   Future<void> setLang(String l) async {
     ui.lang = l;
+    language.value = l;
     try {
       final dir = await getApplicationDocumentsDirectory();
       await File('${dir.path}/lang.txt').writeAsString(l);
@@ -46,8 +76,23 @@ class AppState {
         if (Strings.languages.containsKey(v)) lang = v;
       }
     } catch (_) {}
+    final voices = <String, String>{};
+    try {
+      final dir = await getApplicationDocumentsDirectory();
+      final f = File('${dir.path}/voices.json');
+      if (await f.exists()) {
+        (jsonDecode(await f.readAsString()) as Map<String, dynamic>).forEach((k, v) => voices[k] = '$v');
+      }
+    } catch (_) {}
     final classifier = await Classifier.load();
     final history = await HistoryStore.open();
-    return AppState(classifier, kbs, history, await Strings.load(lang));
+    final state = AppState(classifier, kbs, history, await Strings.load(lang), voices);
+    for (final board in state.boards.values) {
+      await board.load();
+    }
+    for (final deck in [state.aiDeck, state.listenDeck, state.zoomDeck]) {
+      await deck.load();
+    }
+    return state;
   }
 }

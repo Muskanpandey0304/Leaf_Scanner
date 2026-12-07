@@ -1,13 +1,13 @@
-"""Merge knowledge.json + knowledge_extra.json + knowledge_run4.json and tag each class with its reliability tier -> app/knowledge_all.json
-Tiers come from data/processed3/tiers.json, refined by measured accuracy (data/processed3/tiers_final.json, written by assign_tiers.py) if present."""
+"""Merge knowledge.json + knowledge_extra.json + knowledge_run4.json + knowledge_run5.json and tag each class with its reliability tier -> app/knowledge_all.json
+Tiers come from data/processed4/tiers.json, refined by measured accuracy (data/processed4/tiers_final.json, written by assign_tiers.py) if present."""
 import json
 from pathlib import Path
 R = Path(__file__).resolve().parent.parent
 load = lambda p: json.load(open(R / p, encoding="utf-8"))
-kb = {**load("app/knowledge.json"), **load("app/knowledge_extra.json"), **load("app/knowledge_run4.json")}
-tp = R / "data/processed3/tiers_final.json"
+kb = {**load("app/knowledge.json"), **load("app/knowledge_extra.json"), **load("app/knowledge_run4.json"), **load("app/knowledge_run5.json")}
+tp = R / "data/processed4/tiers_final.json"
 if not tp.exists():
-    tp = R / "data/processed3/tiers.json"
+    tp = R / "data/processed4/tiers.json"
 tiers = json.load(open(tp))
 print("tiers from", tp.name)
 for k, v in kb.items():

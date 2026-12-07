@@ -1,12 +1,15 @@
 import 'dart:convert';
 
+/// From this confidence up, the result is shown as just the name.
+const double kSureConfidence = 0.7;
+
 /// One possible diagnosis from the model.
 class Candidate {
   final String id;
   final double confidence;
   const Candidate(this.id, this.confidence);
 
-  String get band => confidence >= 0.8 ? 'high' : (confidence >= 0.5 ? 'medium' : 'low');
+  String get band => confidence >= kSureConfidence ? 'high' : (confidence >= 0.5 ? 'medium' : 'low');
 
   Map<String, dynamic> toJson() => {'id': id, 'c': confidence};
   factory Candidate.fromJson(Map<String, dynamic> j) => Candidate(j['id'] as String, (j['c'] as num).toDouble());
@@ -73,8 +76,11 @@ class ScanRecord {
   final List<Candidate> top;
   String? feedback; // 'yes' | 'no'
   String? trueLabel;
+  final Set<int> done; // treatment steps the user has ticked
 
-  ScanRecord({required this.id, required this.imagePath, required this.time, required this.top, this.feedback, this.trueLabel});
+  ScanRecord(
+      {required this.id, required this.imagePath, required this.time, required this.top, this.feedback, this.trueLabel, Set<int>? done})
+      : done = done ?? <int>{};
 
   Map<String, dynamic> toJson() => {
         'id': id,
@@ -83,6 +89,7 @@ class ScanRecord {
         'top': top.map((c) => c.toJson()).toList(),
         'fb': feedback,
         'tl': trueLabel,
+        'dn': done.toList()..sort(),
       };
 
   factory ScanRecord.fromJson(Map<String, dynamic> j) => ScanRecord(
@@ -92,5 +99,6 @@ class ScanRecord {
         top: (j['top'] as List).map((e) => Candidate.fromJson(e as Map<String, dynamic>)).toList(),
         feedback: j['fb'] as String?,
         trueLabel: j['tl'] as String?,
+        done: ((j['dn'] as List?) ?? const []).map((e) => (e as num).toInt()).toSet(),
       );
 }

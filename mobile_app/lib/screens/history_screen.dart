@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 
 import '../app_state.dart';
+import '../theme.dart';
 import 'result_screen.dart';
 
 class HistoryScreen extends StatefulWidget {
@@ -34,9 +35,9 @@ class _HistoryScreenState extends State<HistoryScreen> {
                 final r = items[i];
                 final top = r.top.first;
                 final icon = r.feedback == 'yes'
-                    ? const Icon(Icons.check_circle, color: Colors.green)
+                    ? Icon(Icons.check_circle, color: StatusColors.healthy(context))
                     : r.feedback == 'no'
-                        ? const Icon(Icons.cancel, color: Colors.red)
+                        ? Icon(Icons.cancel, color: StatusColors.disease(context))
                         : const Icon(Icons.help_outline);
                 return Dismissible(
                   key: ValueKey(r.id),

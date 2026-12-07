@@ -21,9 +21,16 @@ for split in ("test_plantwild", "test_plantdoc"):
     for c, v in rep.get(split, {}).get("per_class", {}).items():
         n_tot[c] = n_tot.get(c, 0) + v["n"]
         k_tot[c] = k_tot.get(c, 0) + v["n"] * v["acc"]
+# 'test_new' (run 5: new plants) is lab-style data, leaf on plain background. It can only LOWER a tier, never raise it.
+n_new = {c: v["n"] for c, v in rep.get("test_new", {}).get("per_class", {}).items()}
+acc_new = {c: v["acc"] for c, v in rep.get("test_new", {}).get("per_class", {}).items()}
 final, detail = dict(tiers), {}
 for c, t in tiers.items():
     n, k = n_tot.get(c, 0), k_tot.get(c, 0.0)
+    if n_new.get(c, 0) >= N_MIN and acc_new[c] < ACC_DOWN and t == "A":
+        final[c] = "B"
+        detail[c] = {"structural": t, "test_new_n": n_new[c], "test_new_acc": acc_new[c], "change": "down (lab test)"}
+        continue
     acc = k / n if n else None
     lb = wilson_lb(k, n) if n else 0.0
     d = {"structural": t, "test_n": n, "test_acc": None if acc is None else round(acc, 3), "wilson_lb": round(lb, 3)}

@@ -17,7 +17,7 @@ from PIL import Image, ImageOps
 from torchvision import models, transforms as T
 
 ROOT = Path(__file__).resolve().parent.parent
-MODEL_DIR = ROOT / "models_run4"
+MODEL_DIR = ROOT / "models_run5"
 UPLOADS = Path(__file__).resolve().parent / "uploads"
 UPLOADS.mkdir(exist_ok=True)
 LOG = UPLOADS / "scans.csv"

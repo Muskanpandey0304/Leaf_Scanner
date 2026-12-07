@@ -1,0 +1,832 @@
+{
+ "best_val_acc": 0.8763905167579651,
+ "temperature": 0.8195862174034119,
+ "classes": 156,
+ "test_new": {
+  "n": 5644,
+  "acc": 0.9382,
+  "risk_coverage": [
+   {
+    "threshold": 0.5,
+    "coverage": 0.984,
+    "accuracy_on_answered": 0.9462
+   },
+   {
+    "threshold": 0.7,
+    "coverage": 0.942,
+    "accuracy_on_answered": 0.9673
+   },
+   {
+    "threshold": 0.8,
+    "coverage": 0.915,
+    "accuracy_on_answered": 0.9768
+   },
+   {
+    "threshold": 0.9,
+    "coverage": 0.873,
+    "accuracy_on_answered": 0.986
+   },
+   {
+    "threshold": 0.95,
+    "coverage": 0.796,
+    "accuracy_on_answered": 0.9933
+   }
+  ],
+  "per_class": {
+   "citrus__algal_leaf_spot": {
+    "n": 55,
+    "acc": 1.0
+   },
+   "citrus__anthracnose": {
+    "n": 31,
+    "acc": 0.677
+   },
+   "citrus__bacterial_blight": {
+    "n": 17,
+    "acc": 0.647
+   },
+   "citrus__black_spot": {
+    "n": 85,
+    "acc": 0.906
+   },
+   "citrus__canker": {
+    "n": 116,
+    "acc": 0.845
+   },
+   "citrus__greening": {
+    "n": 170,
+    "acc": 0.635
+   },
+   "citrus__healthy": {
+    "n": 70,
+    "acc": 0.929
+   },
+   "citrus__leaf_curl": {
+    "n": 68,
+    "acc": 0.897
+   },
+   "citrus__melanose": {
+    "n": 32,
+    "acc": 0.688
+   },
+   "citrus__pest_damage": {
+    "n": 184,
+    "acc": 0.875
+   },
+   "citrus__scab": {
+    "n": 25,
+    "acc": 1.0
+   },
+   "diseased_unnamed": {
+    "n": 24,
+    "acc": 0.625
+   },
+   "hibiscus__healthy": {
+    "n": 73,
+    "acc": 0.781
+   },
+   "hibiscus__leaf_spot": {
+    "n": 49,
+    "acc": 0.408
+   },
+   "mango__anthracnose": {
+    "n": 280,
+    "acc": 0.975
+   },
+   "mango__bacterial_canker": {
+    "n": 296,
+    "acc": 0.983
+   },
+   "mango__cutting_weevil": {
+    "n": 154,
+    "acc": 0.909
+   },
+   "mango__die_back": {
+    "n": 362,
+    "acc": 0.994
+   },
+   "mango__gall_midge": {
+    "n": 401,
+    "acc": 0.938
+   },
+   "mango__healthy": {
+    "n": 418,
+    "acc": 0.998
+   },
+   "mango__powdery_mildew": {
+    "n": 265,
+    "acc": 0.996
+   },
+   "mango__sooty_mould": {
+    "n": 200,
+    "acc": 1.0
+   },
+   "money_plant__healthy": {
+    "n": 95,
+    "acc": 0.958
+   },
+   "money_plant__unhealthy_leaf": {
+    "n": 157,
+    "acc": 0.796
+   },
+   "money_plant__yellow_leaf": {
+    "n": 30,
+    "acc": 0.633
+   },
+   "rose__black_spot": {
+    "n": 399,
+    "acc": 0.955
+   },
+   "rose__downy_mildew": {
+    "n": 172,
+    "acc": 0.959
+   },
+   "rose__healthy": {
+    "n": 563,
+    "acc": 0.989
+   },
+   "rose__insect_damage": {
+    "n": 367,
+    "acc": 0.973
+   },
+   "rose__mosaic_virus": {
+    "n": 258,
+    "acc": 0.988
+   },
+   "rose__powdery_mildew": {
+    "n": 108,
+    "acc": 1.0
+   },
+   "rose__rust": {
+    "n": 120,
+    "acc": 1.0
+   }
+  }
+ },
+ "test_plantdoc": {
+  "n": 234,
+  "acc": 0.6197,
+  "risk_coverage": [
+   {
+    "threshold": 0.5,
+    "coverage": 0.761,
+    "accuracy_on_answered": 0.7303
+   },
+   {
+    "threshold": 0.7,
+    "coverage": 0.573,
+    "accuracy_on_answered": 0.791
+   },
+   {
+    "threshold": 0.8,
+    "coverage": 0.487,
+    "accuracy_on_answered": 0.807
+   },
+   {
+    "threshold": 0.9,
+    "coverage": 0.38,
+    "accuracy_on_answered": 0.8315
+   },
+   {
+    "threshold": 0.95,
+    "coverage": 0.295,
+    "accuracy_on_answered": 0.8696
+   }
+  ],
+  "per_class": {
+   "apple__healthy": {
+    "n": 9,
+    "acc": 0.778
+   },
+   "apple__rust": {
+    "n": 10,
+    "acc": 0.6
+   },
+   "apple__scab": {
+    "n": 10,
+    "acc": 0.6
+   },
+   "bell_pepper__bacterial_spot": {
+    "n": 9,
+    "acc": 0.667
+   },
+   "bell_pepper__healthy": {
+    "n": 8,
+    "acc": 0.375
+   },
+   "blueberry__healthy": {
+    "n": 11,
+    "acc": 0.545
+   },
+   "cherry__healthy": {
+    "n": 9,
+    "acc": 0.556
+   },
+   "corn__common_rust": {
+    "n": 10,
+    "acc": 0.5
+   },
+   "corn__gray_leaf_spot": {
+    "n": 4,
+    "acc": 0.5
+   },
+   "corn__northern_leaf_blight": {
+    "n": 12,
+    "acc": 0.417
+   },
+   "grape__black_rot": {
+    "n": 8,
+    "acc": 0.625
+   },
+   "grape__healthy": {
+    "n": 12,
+    "acc": 1.0
+   },
+   "peach__healthy": {
+    "n": 8,
+    "acc": 0.5
+   },
+   "potato__early_blight": {
+    "n": 8,
+    "acc": 0.75
+   },
+   "potato__late_blight": {
+    "n": 8,
+    "acc": 0.5
+   },
+   "raspberry__healthy": {
+    "n": 7,
+    "acc": 1.0
+   },
+   "soybean__healthy": {
+    "n": 8,
+    "acc": 0.5
+   },
+   "squash__powdery_mildew": {
+    "n": 6,
+    "acc": 0.667
+   },
+   "strawberry__healthy": {
+    "n": 8,
+    "acc": 1.0
+   },
+   "tomato__bacterial_spot": {
+    "n": 9,
+    "acc": 0.556
+   },
+   "tomato__early_blight": {
+    "n": 9,
+    "acc": 0.667
+   },
+   "tomato__healthy": {
+    "n": 8,
+    "acc": 0.625
+   },
+   "tomato__late_blight": {
+    "n": 10,
+    "acc": 0.6
+   },
+   "tomato__leaf_mold": {
+    "n": 6,
+    "acc": 0.833
+   },
+   "tomato__mosaic_virus": {
+    "n": 10,
+    "acc": 0.3
+   },
+   "tomato__septoria_leaf_spot": {
+    "n": 11,
+    "acc": 0.636
+   },
+   "tomato__yellow_leaf_curl_virus": {
+    "n": 6,
+    "acc": 0.5
+   }
+  }
+ },
+ "test_plantwild": {
+  "n": 4957,
+  "acc": 0.7743,
+  "risk_coverage": [
+   {
+    "threshold": 0.5,
+    "coverage": 0.867,
+    "accuracy_on_answered": 0.8513
+   },
+   {
+    "threshold": 0.7,
+    "coverage": 0.768,
+    "accuracy_on_answered": 0.8976
+   },
+   {
+    "threshold": 0.8,
+    "coverage": 0.711,
+    "accuracy_on_answered": 0.9228
+   },
+   {
+    "threshold": 0.9,
+    "coverage": 0.627,
+    "accuracy_on_answered": 0.9501
+   },
+   {
+    "threshold": 0.95,
+    "coverage": 0.527,
+    "accuracy_on_answered": 0.9674
+   }
+  ],
+  "per_class": {
+   "apple__black_rot": {
+    "n": 28,
+    "acc": 0.5
+   },
+   "apple__healthy": {
+    "n": 73,
+    "acc": 0.589
+   },
+   "apple__mosaic_virus": {
+    "n": 18,
+    "acc": 0.5
+   },
+   "apple__rust": {
+    "n": 61,
+    "acc": 0.738
+   },
+   "apple__scab": {
+    "n": 42,
+    "acc": 0.714
+   },
+   "banana__anthracnose": {
+    "n": 10,
+    "acc": 1.0
+   },
+   "banana__bract_mosaic_virus": {
+    "n": 9,
+    "acc": 1.0
+   },
+   "banana__bunchy_top": {
+    "n": 7,
+    "acc": 0.429
+   },
+   "banana__cordana_leaf_spot": {
+    "n": 27,
+    "acc": 0.963
+   },
+   "banana__healthy": {
+    "n": 179,
+    "acc": 0.961
+   },
+   "banana__moko_disease": {
+    "n": 5,
+    "acc": 1.0
+   },
+   "banana__panama_disease": {
+    "n": 54,
+    "acc": 0.907
+   },
+   "banana__pestalotiopsis_leaf_spot": {
+    "n": 26,
+    "acc": 0.962
+   },
+   "banana__sigatoka": {
+    "n": 124,
+    "acc": 0.944
+   },
+   "basil__downy_mildew": {
+    "n": 12,
+    "acc": 0.5
+   },
+   "basil__healthy": {
+    "n": 88,
+    "acc": 0.92
+   },
+   "bean__halo_blight": {
+    "n": 16,
+    "acc": 0.625
+   },
+   "bean__healthy": {
+    "n": 35,
+    "acc": 0.429
+   },
+   "bean__mosaic_virus": {
+    "n": 21,
+    "acc": 0.381
+   },
+   "bean__rust": {
+    "n": 23,
+    "acc": 0.478
+   },
+   "bell_pepper__bacterial_spot": {
+    "n": 18,
+    "acc": 0.222
+   },
+   "bell_pepper__healthy": {
+    "n": 40,
+    "acc": 0.65
+   },
+   "blueberry__healthy": {
+    "n": 41,
+    "acc": 0.634
+   },
+   "blueberry__rust": {
+    "n": 24,
+    "acc": 0.208
+   },
+   "broccoli__alternaria_leaf_spot": {
+    "n": 8,
+    "acc": 0.0
+   },
+   "broccoli__downy_mildew": {
+    "n": 10,
+    "acc": 0.2
+   },
+   "broccoli__healthy": {
+    "n": 37,
+    "acc": 0.757
+   },
+   "cabbage__alternaria_leaf_spot": {
+    "n": 13,
+    "acc": 0.231
+   },
+   "cabbage__black_rot": {
+    "n": 10,
+    "acc": 0.7
+   },
+   "cabbage__downy_mildew": {
+    "n": 8,
+    "acc": 0.5
+   },
+   "cabbage__healthy": {
+    "n": 76,
+    "acc": 0.882
+   },
+   "carrot__alternaria_leaf_blight": {
+    "n": 3,
+    "acc": 1.0
+   },
+   "carrot__cavity_spot": {
+    "n": 15,
+    "acc": 0.933
+   },
+   "cauliflower__alternaria_leaf_spot": {
+    "n": 19,
+    "acc": 0.158
+   },
+   "cauliflower__healthy": {
+    "n": 27,
+    "acc": 0.556
+   },
+   "celery__anthracnose": {
+    "n": 4,
+    "acc": 0.5
+   },
+   "celery__early_blight": {
+    "n": 4,
+    "acc": 0.5
+   },
+   "celery__healthy": {
+    "n": 41,
+    "acc": 0.902
+   },
+   "cherry__healthy": {
+    "n": 43,
+    "acc": 0.698
+   },
+   "cherry__leaf_spot": {
+    "n": 31,
+    "acc": 0.516
+   },
+   "cherry__powdery_mildew": {
+    "n": 24,
+    "acc": 0.25
+   },
+   "citrus__canker": {
+    "n": 71,
+    "acc": 0.873
+   },
+   "citrus__greening": {
+    "n": 47,
+    "acc": 0.66
+   },
+   "coffee__brown_eye_spot": {
+    "n": 20,
+    "acc": 0.65
+   },
+   "coffee__healthy": {
+    "n": 149,
+    "acc": 0.966
+   },
+   "coffee__leaf_miner": {
+    "n": 36,
+    "acc": 0.778
+   },
+   "coffee__leaf_rust": {
+    "n": 150,
+    "acc": 0.94
+   },
+   "coffee__phoma_leaf_spot": {
+    "n": 36,
+    "acc": 0.944
+   },
+   "corn__common_rust": {
+    "n": 35,
+    "acc": 0.6
+   },
+   "corn__gray_leaf_spot": {
+    "n": 33,
+    "acc": 0.455
+   },
+   "corn__healthy": {
+    "n": 24,
+    "acc": 0.708
+   },
+   "corn__northern_leaf_blight": {
+    "n": 34,
+    "acc": 0.676
+   },
+   "corn__smut": {
+    "n": 42,
+    "acc": 0.929
+   },
+   "cucumber__angular_leaf_spot": {
+    "n": 33,
+    "acc": 0.848
+   },
+   "cucumber__bacterial_wilt": {
+    "n": 22,
+    "acc": 0.682
+   },
+   "cucumber__healthy": {
+    "n": 46,
+    "acc": 0.717
+   },
+   "cucumber__powdery_mildew": {
+    "n": 33,
+    "acc": 0.545
+   },
+   "diseased_unnamed": {
+    "n": 39,
+    "acc": 0.154
+   },
+   "eggplant__cercospora_leaf_spot": {
+    "n": 13,
+    "acc": 0.538
+   },
+   "eggplant__healthy": {
+    "n": 49,
+    "acc": 0.673
+   },
+   "garlic__healthy": {
+    "n": 35,
+    "acc": 0.543
+   },
+   "garlic__leaf_blight": {
+    "n": 20,
+    "acc": 0.25
+   },
+   "garlic__rust": {
+    "n": 23,
+    "acc": 0.348
+   },
+   "ginger__healthy": {
+    "n": 20,
+    "acc": 0.6
+   },
+   "ginger__leaf_spot": {
+    "n": 15,
+    "acc": 0.133
+   },
+   "ginger__sheath_blight": {
+    "n": 13,
+    "acc": 0.385
+   },
+   "grape__black_rot": {
+    "n": 29,
+    "acc": 0.724
+   },
+   "grape__downy_mildew": {
+    "n": 59,
+    "acc": 0.78
+   },
+   "grape__healthy": {
+    "n": 42,
+    "acc": 0.738
+   },
+   "grape__leaf_blight": {
+    "n": 15,
+    "acc": 0.067
+   },
+   "grape__leafroll_disease": {
+    "n": 22,
+    "acc": 0.636
+   },
+   "lettuce__downy_mildew": {
+    "n": 23,
+    "acc": 0.652
+   },
+   "lettuce__healthy": {
+    "n": 34,
+    "acc": 0.912
+   },
+   "lettuce__mosaic_virus": {
+    "n": 18,
+    "acc": 0.389
+   },
+   "maple__healthy": {
+    "n": 49,
+    "acc": 0.878
+   },
+   "maple__tar_spot": {
+    "n": 19,
+    "acc": 1.0
+   },
+   "peach__healthy": {
+    "n": 21,
+    "acc": 0.381
+   },
+   "peach__leaf_curl": {
+    "n": 32,
+    "acc": 0.938
+   },
+   "plum__healthy": {
+    "n": 41,
+    "acc": 0.366
+   },
+   "plum__pocket_disease": {
+    "n": 17,
+    "acc": 0.353
+   },
+   "potato__early_blight": {
+    "n": 29,
+    "acc": 0.655
+   },
+   "potato__healthy": {
+    "n": 49,
+    "acc": 0.673
+   },
+   "potato__late_blight": {
+    "n": 27,
+    "acc": 0.852
+   },
+   "raspberry__healthy": {
+    "n": 17,
+    "acc": 0.824
+   },
+   "rice__blast": {
+    "n": 22,
+    "acc": 0.773
+   },
+   "rice__healthy": {
+    "n": 35,
+    "acc": 0.857
+   },
+   "rice__sheath_blight": {
+    "n": 26,
+    "acc": 0.923
+   },
+   "soybean__bacterial_blight": {
+    "n": 6,
+    "acc": 0.667
+   },
+   "soybean__brown_spot": {
+    "n": 2,
+    "acc": 0.5
+   },
+   "soybean__downy_mildew": {
+    "n": 8,
+    "acc": 0.625
+   },
+   "soybean__frogeye_leaf_spot": {
+    "n": 17,
+    "acc": 0.765
+   },
+   "soybean__healthy": {
+    "n": 31,
+    "acc": 0.355
+   },
+   "soybean__mosaic_virus": {
+    "n": 11,
+    "acc": 0.364
+   },
+   "soybean__rust": {
+    "n": 6,
+    "acc": 0.167
+   },
+   "squash__healthy": {
+    "n": 64,
+    "acc": 0.719
+   },
+   "squash__powdery_mildew": {
+    "n": 39,
+    "acc": 0.359
+   },
+   "strawberry__anthracnose": {
+    "n": 14,
+    "acc": 0.571
+   },
+   "strawberry__healthy": {
+    "n": 20,
+    "acc": 0.95
+   },
+   "strawberry__leaf_scorch": {
+    "n": 8,
+    "acc": 0.875
+   },
+   "tobacco__blue_mold": {
+    "n": 5,
+    "acc": 0.4
+   },
+   "tobacco__brown_spot": {
+    "n": 6,
+    "acc": 0.5
+   },
+   "tobacco__healthy": {
+    "n": 9,
+    "acc": 0.889
+   },
+   "tobacco__mosaic_virus": {
+    "n": 11,
+    "acc": 0.545
+   },
+   "tomato__bacterial_spot": {
+    "n": 45,
+    "acc": 0.289
+   },
+   "tomato__early_blight": {
+    "n": 43,
+    "acc": 0.395
+   },
+   "tomato__healthy": {
+    "n": 27,
+    "acc": 0.704
+   },
+   "tomato__late_blight": {
+    "n": 36,
+    "acc": 0.694
+   },
+   "tomato__leaf_mold": {
+    "n": 31,
+    "acc": 0.742
+   },
+   "tomato__mosaic_virus": {
+    "n": 27,
+    "acc": 0.741
+   },
+   "tomato__septoria_leaf_spot": {
+    "n": 22,
+    "acc": 0.455
+   },
+   "tomato__yellow_leaf_curl_virus": {
+    "n": 29,
+    "acc": 0.276
+   },
+   "unknown_plant": {
+    "n": 1227,
+    "acc": 0.984
+   },
+   "wheat__bacterial_leaf_streak": {
+    "n": 7,
+    "acc": 0.714
+   },
+   "wheat__healthy": {
+    "n": 35,
+    "acc": 1.0
+   },
+   "wheat__leaf_rust": {
+    "n": 11,
+    "acc": 0.545
+   },
+   "wheat__powdery_mildew": {
+    "n": 21,
+    "acc": 0.905
+   },
+   "wheat__septoria_blotch": {
+    "n": 15,
+    "acc": 0.667
+   },
+   "wheat__stem_rust": {
+    "n": 13,
+    "acc": 0.846
+   },
+   "wheat__stripe_rust": {
+    "n": 40,
+    "acc": 0.875
+   },
+   "zucchini__bacterial_wilt": {
+    "n": 4,
+    "acc": 0.75
+   },
+   "zucchini__downy_mildew": {
+    "n": 7,
+    "acc": 0.286
+   },
+   "zucchini__powdery_mildew": {
+    "n": 12,
+    "acc": 0.5
+   },
+   "zucchini__yellow_mosaic_virus": {
+    "n": 30,
+    "acc": 0.6
+   }
+  }
+ }
+}

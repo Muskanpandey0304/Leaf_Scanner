@@ -48,5 +48,16 @@ class HistoryStore {
     await _save();
   }
 
+  /// Forgets every scan and deletes the saved photos.
+  Future<void> clear() async {
+    for (final r in items) {
+      try {
+        await File(r.imagePath).delete();
+      } catch (_) {}
+    }
+    items.clear();
+    await _save();
+  }
+
   Future<void> _save() => _index.writeAsString(jsonEncode(items.map((e) => e.toJson()).toList()));
 }

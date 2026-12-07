@@ -2,14 +2,14 @@
 
 Take a photo of a leaf and Leaf Scanner tells you which plant it is, whether it shows signs of a disease, and what you can do about it. It runs fully offline on an Android phone, and the same model also runs as a small web app.
 
-The app covers **34 plants and 126 conditions** (95 diseases and 31 healthy-leaf classes). It also recognises leaves and photos it does not know, and it is available in **English, Hindi (हिन्दी) and Marathi (मराठी)**.
+The app covers **38 plants and 155 conditions** (119 diseases and pests, and 36 healthy-leaf classes). It also recognises leaves and photos it does not know, and it is available in **English, Hindi (हिन्दी) and Marathi (मराठी)**.
 
 <p align="center">
   <img src="docs/screenshots/app_high_confidence.png" width="260" alt="Leaf Scanner result: Likely apple scab, confidence High (99%), with symptoms, treatment and prevention advice">
   &nbsp;&nbsp;
   <img src="docs/screenshots/app_medium_confidence.png" width="260" alt="Leaf Scanner result: Possibly coffee leaf rust, confidence Medium (50%), with a lower-reliability warning and a prompt to retake the photo">
 </p>
-<p align="center"><sub>Left: a confident result. Right: a medium-confidence result, where the app warns and asks for a clearer photo.</sub></p>
+<p align="center"><sub>Left: a confident result. Right: a medium-confidence result. These screenshots show an earlier design of the app.</sub></p>
 
 ---
 
@@ -18,15 +18,20 @@ The app covers **34 plants and 126 conditions** (95 diseases and 31 healthy-leaf
 - **Scan with the camera or pick from the gallery.** The app shows one clear result: the condition, the plant and a confidence level (High / Medium / Low).
 - **Practical advice** for each condition: what it looks like, what to do, how to prevent it and what causes it. It also lists lookalike diseases that are easy to confuse with it.
 - **Honest about uncertainty:**
-  - Low-confidence results ask you to retake a clearer photo.
-  - Each condition has a reliability tier set from its measured test accuracy (see [Reliability tiers](#reliability-tiers)). Conditions that tested weak show a warning.
+  - At 70% confidence or more the heading is the disease name. Below 70% it says *"Likely"*, and below 50% *"Uncertain, maybe"*.
   - Leaves from plants the app does not know get *"Not sure what type of leaf this is"* instead of a made-up answer.
-  - A leaf that clearly looks diseased but matches no disease the app can name gets *"Looks diseased, disease not identified"* with advice to show it to an agriculture officer.
-  - For plants where the app only knows the healthy leaf (for example raspberry), it says *"Looks healthy (disease not checked)"*.
-- **Optional plant picker.** If you already know the plant, choose it, and the app only considers that plant's conditions.
+  - A leaf that clearly looks diseased but matches no disease the app can name is reported as diseased but not identified, with advice to show it to an agriculture officer.
+- **Treatment checklist.** Tick off each step as you do it.
 - **Three languages.** English, Hindi and Marathi, using common local disease names (for example भुरी, केवडा, तांबेरा, करपा).
+- **Reads the result aloud.** A Listen button speaks the result and advice in English, Hindi or Marathi using the phone's own text-to-speech voice (works offline once the voice is installed). A voice button lets you choose between the voices on the phone.
+- **Leaf Academy.** Five short games that teach how to spot diseases: Beat the AI, Listen and Find, Healthy or Sick?, Zoom Mystery and Memory Match, with leaderboards.
+- **Leaf-dex.** A collection that fills up as you scan different leaves.
+- **Sample leaves.** Try the app without a leaf at hand, using photos that were never used to train it.
+- **Dark and light themes.**
 - **Works offline.** The model runs on the phone. Photos are never uploaded.
 - **Scan history and feedback.** Mark each result right or wrong, which helps decide what to improve next.
+
+The web app is simpler. It adds an optional plant picker and shows extra warnings, for example on conditions that tested weak.
 
 ---
 
@@ -36,7 +41,7 @@ The app covers **34 plants and 126 conditions** (95 diseases and 31 healthy-leaf
 Photo ──► resize 256 / centre-crop 224 ──► EfficientNet-B0 (+ flipped copy) ──► calibrated softmax ──► result + advice
 ```
 
-- **Model:** EfficientNet-B0 pretrained on ImageNet and fine-tuned on about 80k training images (127 classes: 126 conditions plus one "unknown" class).
+- **Model:** EfficientNet-B0 pretrained on ImageNet and fine-tuned on about 106k training images (156 classes: 155 conditions plus one "unknown" class). Run 5 added mango, rose, hibiscus and money plant, plus healthy and more disease classes for citrus, using public datasets only (see `docs/new_plants_plan.md`).
 - **Training:**
   - AdamW optimiser with a one-cycle learning-rate schedule and label smoothing.
   - Mixed precision.
@@ -55,19 +60,20 @@ All numbers are on held-out photos the model never saw during training. PlantVil
 
 | Test set | Photos | Accuracy |
 |---|---|---|
-| PlantDoc test split (real field photos) | 234 | **61.5%** (63.2% with the flip-averaging the app uses) |
-| PlantWild held-out slice (web photos, noisy labels) | 4,957 | **78.6%** |
+| PlantDoc test split (real field photos) | 234 | **62.0%** |
+| PlantWild held-out slice (web photos, noisy labels) | 4,957 | **77.4%** |
+| Mango, rose, citrus, hibiscus and money plant (single leaves on plain backgrounds, **not** field photos) | 5,644 | 93.8% |
 
-The previous version (33 plants) scored 65.0% on PlantDoc and 76.7% on PlantWild. On the 234 field photos the difference is 3 photos, which is within noise, while the model now covers about 30 more conditions.
+The previous model (127 classes) scored 61.5% on PlantDoc and 78.6% on PlantWild, so accuracy stayed about level while 29 classes were added. The 93.8% is on easier photos and should not be read as field accuracy.
 
 Accuracy is much higher when the model is confident:
 
 | Shown confidence | Share of PlantDoc photos | Accuracy on those | Share of PlantWild photos | Accuracy on those |
 |---|---|---|---|---|
-| ≥ 80% (High) | 48% | 84% | 68% | 93% |
-| ≥ 90% | 34% | 88% | 58% | 96% |
+| ≥ 70% (High) | 57% | 79% | 77% | 90% |
+| ≥ 90% | 38% | 83% | 63% | 95% |
 
-That is why the app always shows the confidence level and asks for a retake when it is low.
+That is why the app always shows the confidence level and words the result more carefully when it is low.
 
 Some web photos in the training data also appear in public image collections, so a photo you find online may be one the model has already seen. Test on your own photos of real leaves to see honest results.
 
@@ -77,8 +83,8 @@ Each condition is rated from how it did on held-out test photos:
 
 | Tier | Meaning | Conditions |
 |---|---|---|
-| A | Tested accurately (at least 15 test photos and a 95% lower bound of 70% or more), or trained on real photos from two datasets and not measured weak | 36 |
-| B | Weak or unproven in tests: few test photos, or accuracy under 70%. The app shows a "lower reliability" note | 87 |
+| A | Tested accurately (at least 15 test photos and a 95% lower bound of 70% or more), or trained on real photos from two datasets and not measured weak | 45 |
+| B | Weak or unproven in tests: few test photos, or accuracy under 70%. The web app shows a "lower reliability" note | 106 |
 | C | Studio photos only, never checked on field photos | 3 |
 
 Several common conditions, such as tomato, apple, corn and potato diseases, are in tier B because they look alike and scored under 70% in tests, even though they have plenty of training photos.
@@ -88,6 +94,8 @@ The full list of plants and conditions with their tiers is in [list.txt](list.tx
 ---
 
 ## Data analysis
+
+These charts and findings describe run 4, the model before the current one.
 
 All charts are generated by [scripts/make_charts.py](scripts/make_charts.py) from the dataset manifest, the training log and the test reports of all four training runs. Those inputs are too large or too old to keep in this repository, so the script needs the local `data/` and `models_run*/` folders to run. Each chart has a light and a dark version, and GitHub shows the one that matches your theme.
 
@@ -174,7 +182,7 @@ scripts/             Data preparation, training, evaluation and export
   make_charts.py     Builds the analysis charts in docs/charts
 docs/                Charts and app screenshots for this README
 i18n/                Translation sources (edit the text after "|")
-models_run4/         Final model weights, classes and test report
+models_run5/         Current model weights, classes and test report
 DATASETS.md          Dataset choices and split rules
 list.txt             Supported plants and conditions
 ```
@@ -211,15 +219,16 @@ flutter build apk --release
 ```bash
 python scripts/build_dataset.py                       # builds data/processed2 from the first datasets
 python scripts/build_dataset3.py                      # adds PlantSeg, banana, coffee and wheat data -> data/processed3
-python scripts/train.py --data data/processed3 --out models_run4 --epochs 18 --samples 40000 --field_weight 8 --balance 0.5
-python scripts/assign_tiers.py models_run4 data/processed3   # reliability tiers from measured accuracy
-python scripts/export_onnx.py models_run4 data/processed3
+python scripts/dl_new_plants.py                       # downloads the mango, rose, hibiscus, money plant and lemon photos
+python scripts/build_dataset4.py                      # adds them -> data/processed4
+python scripts/train.py --data data/processed4 --out models_run5 --epochs 20 --samples 50000 --field_weight 8 --balance 0.5 --bg_p 0.5
+python scripts/assign_tiers.py models_run5 data/processed4   # reliability tiers from measured accuracy
+python scripts/export_onnx.py models_run5 data/processed4
 python scripts/merge_kb.py
 python scripts/build_i18n.py
-python scripts/make_charts.py                         # regenerates the README charts (needs matplotlib, pandas)
 ```
 
-On a GTX 1650, training takes about 3 hours.
+Training needs a GPU. [docs/kaggle_training.md](docs/kaggle_training.md) shows how to run it on a free Kaggle GPU.
 
 ---
 
@@ -242,12 +251,17 @@ On a GTX 1650, training takes about 3 hours.
 - **Banana:** [BananaLSD](https://data.mendeley.com/datasets/9tb7k297ff), [Banana Disease Recognition Dataset](https://data.mendeley.com/datasets/79w2n6b4kf), [Banana and Banana Leaf Dataset](https://data.mendeley.com/datasets/5nfjzntwd8). Mendeley Data, CC BY 4.0.
 - **Coffee:** [BRACOL](https://data.mendeley.com/datasets/yy2k5y8mxg) (Brazilian Arabica coffee leaves) and [RoCoLe](https://data.mendeley.com/datasets/c5yvn32dzg) (Robusta coffee leaves, Parraga-Alava et al.). Mendeley Data, CC BY 4.0.
 - **Wheat (healthy leaves):** [Disease Dataset of Wheat](https://data.mendeley.com/datasets/5gc7hwydwg). Mendeley Data, CC BY 4.0.
+- **Mango:** [MLD24](https://data.mendeley.com/datasets/6dvpywm2m2), [Mango Leaf Disease Dataset](https://data.mendeley.com/datasets/7ghdbftp54), [MLD-BD](https://data.mendeley.com/datasets/rjr2jvhdfy), [Mango Dataset](https://data.mendeley.com/datasets/fn8dgf4hb5), [MLDID](https://data.mendeley.com/datasets/jpwtpv2c4s), [Multi-Crop Leaf Disease Dataset](https://data.mendeley.com/datasets/3xd9n7jpc8) (CC BY 4.0) and [MangoLeafBD](https://data.mendeley.com/datasets/hxsnvwty3r) (CC BY-NC 3.0). Mendeley Data.
+- **Rose:** [Multifaceted Rose Leaf Disease Dataset](https://data.mendeley.com/datasets/8jtfk9szbg), [RoseLeafInsight](https://data.mendeley.com/datasets/8chrjdxn79), [Rose Leaf Disease Detection Dataset](https://data.mendeley.com/datasets/mdtpp2cmj4). Mendeley Data, CC BY 4.0.
+- **Hibiscus:** [Hibiscus and Tea Leaf Image Dataset](https://data.mendeley.com/datasets/5bzy89brkv), [Hibiscus Leaf Image Dataset](https://data.mendeley.com/datasets/wwpxmwdd7v). Mendeley Data, CC BY 4.0.
+- **Money plant:** [Epipremnum aureum (Money Plant Leaf) datasets](https://data.mendeley.com/datasets/kd8hs7ch6t). Mendeley Data, CC BY 4.0.
+- **Lemon and citrus:** [LLD](https://data.mendeley.com/datasets/9ywvpv3xtg), [BDLemonLeaf](https://data.mendeley.com/datasets/643f5bbc2t), [Citrus Fruits and Leaves Dataset](https://data.mendeley.com/datasets/3f83gxmv57). Mendeley Data, CC BY 4.0.
 - **Unknown-class images** come from Caltech-101, the Describable Textures Dataset and Oxford 102 Flowers.
 
-This project is for learning and portfolio purposes only and is **not for commercial use**, because some of the training datasets (PlantWild, PlantSeg) have non-commercial licenses.
+This project is for learning and portfolio purposes only and is **not for commercial use**, because some of the training datasets (PlantWild, PlantSeg, MangoLeafBD) have non-commercial licenses.
 
 ## License
 
 The source code is released under the [MIT License](LICENSE).
 
-The trained model weights (`models_run4/`, `mobile_app/assets/model.onnx`) were trained on data that includes PlantWild (CC BY-NC-ND 4.0) and PlantSeg (CC BY-NC 4.0), so the model is for non-commercial use only. The datasets keep their own licenses, listed above.
+The trained model weights (`models_run5/`, `mobile_app/assets/model.onnx`) were trained on data that includes PlantWild (CC BY-NC-ND 4.0), PlantSeg (CC BY-NC 4.0) and MangoLeafBD (CC BY-NC 3.0), so the model is for non-commercial use only. The datasets keep their own licenses, listed above.

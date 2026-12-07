@@ -7,13 +7,21 @@ __pycache__/
 data/
 features_*.npz
 
-# Old model runs and logs (the final model is models_run4)
+# Old model runs and logs (the current model is models_run5)
 models/
 models_run1/
 models_run2/
 models_run3/
+models_run4/
 *.log
 *.err
+
+# Design previews
+docs/opening_animation*
+docs/*_preview.png
+
+# Written by the preprocessing test (see scripts/app_parity.py)
+mobile_app/test/fixtures/
 
 # Scans and feedback collected while testing
 app/uploads/

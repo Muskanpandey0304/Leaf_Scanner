@@ -5,6 +5,7 @@ Outputs in models/: best.pt, classes.json, report.json
 """
 import argparse
 import json
+import random
 import time
 from pathlib import Path
 
@@ -13,7 +14,7 @@ import pandas as pd
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from PIL import Image
+from PIL import Image, ImageFilter
 from torch.utils.data import DataLoader, Dataset, WeightedRandomSampler
 from torchvision import models, transforms as T
 
@@ -25,17 +26,44 @@ MEAN, STD = [0.485, 0.456, 0.406], [0.229, 0.224, 0.225]
 
 
 class DS(Dataset):
-    def __init__(self, df, cls2i, tf, root=None):
+    """bg_p > 0 (training only): with that probability a photo that has a leaf mask (data/processed4/masks) gets its
+    background replaced by a random crop of a real field / non-leaf photo (bg_pool), so the model cannot learn
+    'white paper = healthy'. Photos without a trusted mask are left alone."""
+
+    def __init__(self, df, cls2i, tf, root=None, bg_p=0.0, bg_pool=None):
         self.root = Path(root) if root else PROC
         self.p = df["path"].tolist()
         self.y = [cls2i[l] for l in df["label"]]
         self.tf = tf
+        self.bg_p, self.bg_pool = bg_p, bg_pool or []
+        self.mask = {}
+        mm = self.root / "masks_meta.csv"
+        if bg_p > 0 and mm.exists():
+            m = pd.read_csv(mm)
+            self.mask = {r.path: r.mask for r in m.itertuples() if r.kind in ("plain", "grabcut")}
 
     def __len__(self):
         return len(self.p)
 
+    def _swap_bg(self, img, mask_name):
+        mask = Image.open(self.root / "masks" / mask_name).convert("L")
+        if mask.size != img.size:
+            return img
+        mask = mask.filter(ImageFilter.GaussianBlur(1.2))
+        bg = Image.open(self.root / "images" / random.choice(self.bg_pool)).convert("RGB")
+        w, h = bg.size
+        s = random.uniform(0.25, 0.8)
+        cw, ch = max(8, int(w * s)), max(8, int(h * s))
+        x0, y0 = random.randint(0, w - cw), random.randint(0, h - ch)
+        bg = bg.crop((x0, y0, x0 + cw, y0 + ch)).resize(img.size, Image.BILINEAR)
+        if random.random() < 0.5:
+            bg = bg.filter(ImageFilter.GaussianBlur(random.uniform(0.5, 3)))
+        return Image.composite(img, bg, mask)
+
     def __getitem__(self, i):
         img = Image.open(self.root / "images" / self.p[i]).convert("RGB")
+        if self.bg_p and self.p[i] in self.mask and random.random() < self.bg_p:
+            img = self._swap_bg(img, self.mask[self.p[i]])
         return self.tf(img), self.y[i]
 
 
@@ -100,6 +128,10 @@ def main():
     ap.add_argument("--out", default="models")
     ap.add_argument("--data", default="data/processed")
     ap.add_argument("--balance", type=float, default=0.0, help="class-balance exponent (0.5 = 1/sqrt(count))")
+    ap.add_argument("--bg_p", type=float, default=0.0,
+                    help="chance that a photo with a leaf mask gets a new random background (needs processed4 masks)")
+    ap.add_argument("--init_weights", default="", help="path to efficientnet_b0 ImageNet .pth (skips the download)")
+    ap.add_argument("--eval_only", action="store_true", help="skip training: load OUT/best.pt and write report.json")
     a = ap.parse_args()
 
     global OUT
@@ -120,12 +152,21 @@ def main():
         w = w / cnt ** a.balance
     sampler = WeightedRandomSampler(w, num_samples=a.samples, replacement=True)
     kw = dict(num_workers=a.workers, pin_memory=dev == "cuda", persistent_workers=a.workers > 0)
-    tl = DataLoader(DS(tr, cls2i, make_tf(True), data_root), batch_size=a.bs, sampler=sampler, drop_last=True, **kw)
-    mk = lambda s: DataLoader(DS(df[df.split == s].reset_index(drop=True), cls2i, make_tf(False), data_root),
-                              batch_size=96, shuffle=False, **kw)
-    vl, tpw, tpd = mk("val"), mk("test_plantwild"), mk("test_plantdoc")
+    # background pool for the swap: real field photos (leaves on leaves) and non-leaf photos, TRAIN split only
+    pool = tr[tr.source.isin(["plantdoc", "plantwild", "negative"])]["path"].tolist() if a.bg_p > 0 else []
+    tl = DataLoader(DS(tr, cls2i, make_tf(True), data_root, a.bg_p, pool), batch_size=a.bs, sampler=sampler,
+                    drop_last=True, **kw)
+    mk = lambda s, **o: DataLoader(DS(df[df.split == s].reset_index(drop=True), cls2i, make_tf(False), data_root),
+                                   batch_size=96, shuffle=False, **{**kw, **o})
+    vl = mk("val")
+    # test loaders are not persistent: on Windows the workers of train + val + 3 tests exhausted the paging file in run 5
+    tests = {s: mk(s, persistent_workers=False) for s in sorted(df.split.unique()) if s.startswith("test_")}
 
-    model = models.efficientnet_b0(weights=models.EfficientNet_B0_Weights.IMAGENET1K_V1)
+    if a.init_weights:  # offline machines (e.g. Kaggle without internet): the ImageNet weights as a local .pth file
+        model = models.efficientnet_b0(weights=None)
+        model.load_state_dict(torch.load(a.init_weights, map_location="cpu"))
+    else:
+        model = models.efficientnet_b0(weights=models.EfficientNet_B0_Weights.IMAGENET1K_V1)
     model.classifier[1] = nn.Linear(model.classifier[1].in_features, len(classes))
     model.to(dev)
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=1e-2)
@@ -133,7 +174,7 @@ def main():
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=a.lr, total_steps=steps, pct_start=0.15)
     scaler = torch.amp.GradScaler(enabled=dev == "cuda")
     best = 0.0
-    for ep in range(a.epochs):
+    for ep in range(0 if a.eval_only else a.epochs):
         model.train()
         t0, tot, n = time.time(), 0.0, 0
         for x, y in tl:
@@ -156,9 +197,10 @@ def main():
 
     model.load_state_dict(torch.load(OUT / "best.pt"))
     vlg, vy = logits_of(model, vl, dev)
+    best = max(best, (vlg.argmax(1) == vy).float().mean().item())  # eval_only: best was not tracked in this process
     temp = fit_temperature(vlg, vy)
     report = {"best_val_acc": best, "temperature": temp, "classes": len(classes)}
-    for name, ld in (("test_plantwild", tpw), ("test_plantdoc", tpd)):
+    for name, ld in tests.items():
         lg, yy = logits_of(model, ld, dev)
         pr = F.softmax(lg / temp, 1)
         acc = (pr.argmax(1) == yy).float().mean().item()

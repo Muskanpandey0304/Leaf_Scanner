@@ -1,0 +1,9 @@
+Sample leaf photos: resized copies from these datasets on Mendeley Data, licence CC BY 4.0 (creativecommons.org/licenses/by/4.0).
+
+- Multi-Crop Leaf Disease Dataset for Deep Learning-Based Classification and Explainable AI. Tasdikul Hasan Srabon, Mr. Shah Md Tanvir Siddiquee. data.mendeley.com/datasets/3xd9n7jpc8
+- A Real-World Hibiscus and Tea Leaf Image Dataset for Classification. Md Masum Billah, Saifuddin  Sagor, Mohammad  Shorif Uddin and others. data.mendeley.com/datasets/5bzy89brkv
+- MLD24: An image dataset for mango leaf disease detection. Md. Mahir Hasan  Shakib, Sumaya Mustofa, Md Taimur Ahad. data.mendeley.com/datasets/6dvpywm2m2
+- Multifaceted Rose Leaf Disease Dataset for AI-Driven Plant Pathology. MD Hasan Ahmad. data.mendeley.com/datasets/8jtfk9szbg
+- LLD: Lemon Leaf Disease Image Dataset for AI-Based Plant Health Detection. Md Al Amin. data.mendeley.com/datasets/9ywvpv3xtg
+- Mango Leaf Disease Identification Dataset: (MLDID). Md Mizanur Rahman, kowser ahmed kowser, Mohidul Islam and others. data.mendeley.com/datasets/jpwtpv2c4s
+- Epipremnum aureum (Money Plant Leaf) datasets. Jameer  Kotwal, Aarju Jain, Ramgopal Kashyap and others. data.mendeley.com/datasets/kd8hs7ch6t

@@ -1,0 +1,644 @@
+{
+ "mango__anthracnose": {
+  "title": "Anthracnose (mango)",
+  "crop": "Mango",
+  "kind": "disease",
+  "cause": "Fungus (Colletotrichum), spreads by rain splash in warm humid weather. It also attacks flowers and fruit.",
+  "signs": [
+   "Dark brown to black irregular spots on leaves, often with a yellow edge",
+   "Spots join together and dry out, sometimes leaving holes",
+   "Black blotches on flower stalks and fruit"
+  ],
+  "actions": [
+   "Prune and destroy infected leaves and twigs.",
+   "Water at the base, not over the leaves.",
+   "If severe, ask local extension which fungicide is approved for mango and when to use it (especially at flowering)."
+  ],
+  "prevention": [
+   "Prune so the canopy is open and dries fast",
+   "Clear fallen leaves and fruit from the orchard",
+   "Avoid wounding the fruit"
+  ],
+  "lookalikes": [
+   "mango__bacterial_canker",
+   "mango__die_back"
+  ]
+ },
+ "mango__bacterial_canker": {
+  "title": "Bacterial canker (mango)",
+  "crop": "Mango",
+  "kind": "disease",
+  "cause": "Bacteria (Xanthomonas), spread by rain, wind, insects and wounds.",
+  "signs": [
+   "Small dark, water-soaked spots on leaves that turn black with sharp angular edges and a yellow halo",
+   "Raised, cracked dark patches on twigs and fruit",
+   "Gum or sticky ooze from the cracks"
+  ],
+  "actions": [
+   "Remove and destroy badly infected leaves and twigs.",
+   "Disinfect pruning tools between cuts.",
+   "Ask local extension about approved copper-based sprays."
+  ],
+  "prevention": [
+   "Use clean planting material",
+   "Plant windbreaks to reduce wounds",
+   "Control insects that wound the leaves"
+  ],
+  "lookalikes": [
+   "mango__anthracnose"
+  ]
+ },
+ "mango__cutting_weevil": {
+  "title": "Leaf-cutting weevil damage (mango)",
+  "crop": "Mango",
+  "kind": "disease",
+  "cause": "Insect pest (leaf-cutting weevil, a small beetle). This is insect damage, not an infection.",
+  "signs": [
+   "Young leaves cut across or notched, as if trimmed with scissors",
+   "Cut leaf tips hang, dry up and turn brown",
+   "Damage is mostly on soft new leaves"
+  ],
+  "actions": [
+   "Collect and destroy fallen cut leaves.",
+   "On small trees, pick off the beetles by hand in the morning.",
+   "If heavy, ask local extension about approved control during the new leaf flush."
+  ],
+  "prevention": [
+   "Remove weeds and fallen leaves under the tree",
+   "Check every new flush once a week",
+   "Keep the tree well watered so new growth is strong"
+  ],
+  "lookalikes": [
+   "mango__gall_midge"
+  ]
+ },
+ "mango__die_back": {
+  "title": "Die-back (mango)",
+  "crop": "Mango",
+  "kind": "disease",
+  "cause": "Fungus (Lasiodiplodia), enters through wounds and stressed branches, and spreads in warm wet weather.",
+  "signs": [
+   "Twigs and branches dry from the tip downwards",
+   "Leaves turn brown, curl and stay hanging on the dead twig",
+   "Dark streaks under the bark and sometimes gum"
+  ],
+  "actions": [
+   "Cut back to healthy green wood, a hand's width below the dead part, and burn the cuttings.",
+   "Disinfect pruning tools after each cut.",
+   "Ask local extension how to seal large cuts and which fungicide is approved."
+  ],
+  "prevention": [
+   "Prune after harvest, not in wet weather",
+   "Avoid wounding the trunk and branches",
+   "Water and feed regularly so the tree is not stressed"
+  ],
+  "lookalikes": [
+   "mango__anthracnose"
+  ]
+ },
+ "mango__gall_midge": {
+  "title": "Gall midge damage (mango)",
+  "crop": "Mango",
+  "kind": "disease",
+  "cause": "Insect pest (leaf gall midge). Its tiny larvae feed inside the leaf and make galls. This is insect damage, not an infection.",
+  "signs": [
+   "Small raised bumps (galls) on the leaf surface, often many together",
+   "Holes or dead spots where the larvae have left",
+   "Badly attacked young leaves curl and become distorted"
+  ],
+  "actions": [
+   "Remove and destroy infested young leaves.",
+   "Turn over the soil under the tree so larvae in it are exposed.",
+   "If heavy, ask local extension about approved control at new flush."
+  ],
+  "prevention": [
+   "Keep the ground under the tree clean",
+   "Check new leaves every week",
+   "Avoid a very dense canopy"
+  ],
+  "lookalikes": [
+   "mango__cutting_weevil"
+  ]
+ },
+ "mango__healthy": {
+  "title": "Healthy mango leaf",
+  "crop": "Mango",
+  "kind": "healthy",
+  "summary": "No disease pattern recognised.",
+  "actions": [
+   "Prune after harvest so light and air reach the inside of the tree.",
+   "Check new leaf flushes for insects and spots, especially after rain.",
+   "Pick up fallen leaves and fruit."
+  ],
+  "prevention": [],
+  "lookalikes": []
+ },
+ "mango__powdery_mildew": {
+  "title": "Powdery mildew (mango)",
+  "crop": "Mango",
+  "kind": "disease",
+  "cause": "Fungus (Oidium), favoured by cool nights, dry days and fog. It attacks flowers, young leaves and small fruit.",
+  "signs": [
+   "White powdery coating on young leaves and flower stalks",
+   "Leaves curl and twist",
+   "Flowers and small fruit drop"
+  ],
+  "actions": [
+   "Remove badly affected flower stalks and shoots.",
+   "Keep the canopy open to light and air.",
+   "Ask local extension which sulphur or fungicide product is approved and when to apply it before and during flowering."
+  ],
+  "prevention": [
+   "Prune for an open canopy",
+   "Avoid too much nitrogen fertiliser",
+   "Check trees every week in the flowering season"
+  ],
+  "lookalikes": [
+   "mango__sooty_mould"
+  ]
+ },
+ "mango__sooty_mould": {
+  "title": "Sooty mould (mango)",
+  "crop": "Mango",
+  "kind": "disease",
+  "cause": "A black fungus that grows on the sugary honeydew left by sap-sucking insects (hoppers, scale insects, mealybugs). It does not infect the leaf, but it blocks light.",
+  "signs": [
+   "Black, sooty coating on the leaves that can be rubbed off",
+   "Leaves feel sticky",
+   "Ants or small sap-sucking insects on the shoots"
+  ],
+  "actions": [
+   "Control the insects first: ask local extension which control is approved.",
+   "Wash the coating off small trees with plain water.",
+   "Prune very dense branches."
+  ],
+  "prevention": [
+   "Watch for hoppers, scale insects and mealybugs",
+   "Control ants, which protect these insects",
+   "Keep the canopy open"
+  ],
+  "lookalikes": [
+   "mango__powdery_mildew"
+  ]
+ },
+ "rose__black_spot": {
+  "title": "Black spot (rose)",
+  "crop": "Rose",
+  "kind": "disease",
+  "cause": "Fungus (Diplocarpon rosae), spreads by water splash on wet leaves.",
+  "signs": [
+   "Round black spots with fringed edges on the upper side of leaves",
+   "Yellow patches around the spots",
+   "Leaves drop early"
+  ],
+  "actions": [
+   "Remove and destroy infected leaves, including those on the ground.",
+   "Water at the base in the morning so leaves stay dry.",
+   "If severe, ask local extension which fungicide is approved for roses."
+  ],
+  "prevention": [
+   "Space plants so air can move between them",
+   "Prune to open up the plant",
+   "Clear fallen leaves in autumn"
+  ],
+  "lookalikes": [
+   "rose__downy_mildew"
+  ]
+ },
+ "rose__downy_mildew": {
+  "title": "Downy mildew (rose)",
+  "crop": "Rose",
+  "kind": "disease",
+  "cause": "A fungus-like organism (Peronospora), favoured by cool, damp, humid weather.",
+  "signs": [
+   "Purple-red to dark irregular blotches on the upper side of leaves, often stopped by the veins",
+   "Grey fuzz under the leaf in damp weather",
+   "Leaves yellow and drop quickly"
+  ],
+  "actions": [
+   "Remove infected leaves and shoots and destroy them.",
+   "Lower the humidity: give plants space and avoid watering over the leaves.",
+   "If severe, ask local extension which fungicide is approved."
+  ],
+  "prevention": [
+   "Good air flow around the plants",
+   "Water at the base in the morning",
+   "Avoid crowded planting"
+  ],
+  "lookalikes": [
+   "rose__black_spot"
+  ]
+ },
+ "rose__healthy": {
+  "title": "Healthy rose leaf",
+  "crop": "Rose",
+  "kind": "healthy",
+  "summary": "No disease pattern recognised.",
+  "actions": [
+   "Water at the base in the morning.",
+   "Prune dead and crossing stems so air can move.",
+   "Check the undersides of leaves weekly for insects and rust."
+  ],
+  "prevention": [],
+  "lookalikes": []
+ },
+ "rose__insect_damage": {
+  "title": "Insect damage (rose)",
+  "crop": "Rose",
+  "kind": "disease",
+  "cause": "Insects chewing or sucking the leaves (for example caterpillars, beetles, sawfly larvae). This is pest damage, not a disease.",
+  "signs": [
+   "Holes and ragged edges in the leaves",
+   "Leaves eaten down to the veins",
+   "Insects, eggs or droppings on the underside of leaves"
+  ],
+  "actions": [
+   "Look at the undersides of leaves and the stems for the insects.",
+   "Pick off caterpillars and beetles by hand; wash small insects off with water.",
+   "If heavy, ask local extension about approved control."
+  ],
+  "prevention": [
+   "Check plants every week",
+   "Keep the area around the plant clean",
+   "Do not kill helpful insects such as ladybirds"
+  ],
+  "lookalikes": []
+ },
+ "rose__mosaic_virus": {
+  "title": "Mosaic virus (rose)",
+  "crop": "Rose",
+  "kind": "disease",
+  "cause": "Virus, mostly spread through infected cuttings and grafted plants. There is no cure.",
+  "signs": [
+   "Yellow, cream or pale green mosaic, line or oak-leaf patterns on the leaves",
+   "Leaves may be small or distorted",
+   "The plant grows weakly"
+  ],
+  "actions": [
+   "Remove and destroy badly infected plants.",
+   "Do not take cuttings from an infected plant.",
+   "Disinfect pruning tools after use."
+  ],
+  "prevention": [
+   "Buy virus-free plants from a reliable nursery",
+   "Clean tools between plants",
+   "Do not graft or propagate from plants with patterned leaves"
+  ],
+  "lookalikes": []
+ },
+ "rose__powdery_mildew": {
+  "title": "Powdery mildew (rose)",
+  "crop": "Rose",
+  "kind": "disease",
+  "cause": "Fungus (Podosphaera pannosa), favoured by warm days, cool humid nights and poor air flow.",
+  "signs": [
+   "White to grey powdery coating on young leaves, buds and stems",
+   "Leaves curl and may turn purple",
+   "Flower buds may fail to open"
+  ],
+  "actions": [
+   "Remove and destroy infected shoots.",
+   "Prune to open up the plant and water at the base.",
+   "If severe, ask local extension which fungicide is approved for roses."
+  ],
+  "prevention": [
+   "Grow roses in a sunny, airy place",
+   "Avoid too much nitrogen fertiliser",
+   "Keep plants well spaced"
+  ],
+  "lookalikes": [
+   "rose__downy_mildew"
+  ]
+ },
+ "rose__rust": {
+  "title": "Rust (rose)",
+  "crop": "Rose",
+  "kind": "disease",
+  "cause": "Fungus (Phragmidium), favoured by cool, moist weather.",
+  "signs": [
+   "Bright orange to yellow powdery pustules on the underside of leaves",
+   "Yellow spots on the upper side of leaves",
+   "Black pustules late in the season; leaves drop"
+  ],
+  "actions": [
+   "Remove and destroy infected leaves.",
+   "Keep leaves dry: water at the base.",
+   "If severe, ask local extension which fungicide is approved."
+  ],
+  "prevention": [
+   "Clear fallen leaves",
+   "Avoid watering over the leaves",
+   "Give plants space for air flow"
+  ],
+  "lookalikes": [
+   "rose__black_spot"
+  ]
+ },
+ "citrus__algal_leaf_spot": {
+  "title": "Algal leaf spot (citrus)",
+  "crop": "Citrus",
+  "kind": "disease",
+  "cause": "Algae (Cephaleuros), in warm, humid, shaded orchards with poor air flow.",
+  "signs": [
+   "Rusty orange-red, velvety, round raised patches on leaves",
+   "The patches can also appear on twigs",
+   "Leaves may yellow and drop"
+  ],
+  "actions": [
+   "Prune to let in light and air.",
+   "Improve drainage and remove weeds around the tree.",
+   "If severe, ask local extension about approved copper sprays."
+  ],
+  "prevention": [
+   "Wider spacing between trees",
+   "Weed control",
+   "Avoid water stress and over-wet soil"
+  ],
+  "lookalikes": [
+   "citrus__scab"
+  ]
+ },
+ "citrus__anthracnose": {
+  "title": "Anthracnose (citrus)",
+  "crop": "Citrus",
+  "kind": "disease",
+  "cause": "Fungus (Colletotrichum), attacks weak or stressed trees, mostly in wet weather.",
+  "signs": [
+   "Tan to brown sunken spots with a darker edge on leaves",
+   "Twig dieback",
+   "Early leaf drop and stained or rotting fruit"
+  ],
+  "actions": [
+   "Prune dead twigs and destroy them.",
+   "Reduce stress: regular water and balanced feeding.",
+   "If severe, ask local extension which fungicide is approved."
+  ],
+  "prevention": [
+   "Balanced nutrition",
+   "Protect trees from drought and frost",
+   "Remove dead wood and fallen leaves"
+  ],
+  "lookalikes": [
+   "citrus__black_spot",
+   "citrus__canker"
+  ]
+ },
+ "citrus__bacterial_blight": {
+  "title": "Bacterial blight (citrus)",
+  "crop": "Citrus",
+  "kind": "disease",
+  "cause": "Bacteria, entering through wounds (wind, frost, thorns) in cool wet weather.",
+  "signs": [
+   "Dark water-soaked patches or browning along the leaf edge",
+   "Twigs turn black and die back",
+   "Leaves wilt and drop"
+  ],
+  "actions": [
+   "Prune and destroy infected twigs.",
+   "Disinfect pruning tools between cuts.",
+   "Ask local extension about approved copper sprays."
+  ],
+  "prevention": [
+   "Protect trees from wind damage",
+   "Prune in dry weather",
+   "Use clean planting material"
+  ],
+  "lookalikes": [
+   "citrus__canker"
+  ]
+ },
+ "citrus__black_spot": {
+  "title": "Black spot (citrus)",
+  "crop": "Citrus",
+  "kind": "disease",
+  "cause": "Fungus (Phyllosticta), spreads in warm humid weather from old leaf litter. It can be a regulated disease.",
+  "signs": [
+   "Dark spots with a yellow halo on leaves",
+   "Hard sunken spots with a dark edge and a grey centre on fruit",
+   "Early fruit drop"
+  ],
+  "actions": [
+   "Remove and destroy fallen leaves and fruit.",
+   "Ask local agricultural authority: it can be notifiable.",
+   "If severe, ask local extension which fungicide is approved."
+  ],
+  "prevention": [
+   "Certified clean nursery stock",
+   "Clear leaf litter under trees",
+   "Keep the canopy open so leaves dry quickly"
+  ],
+  "lookalikes": [
+   "citrus__canker",
+   "citrus__melanose"
+  ]
+ },
+ "citrus__healthy": {
+  "title": "Healthy citrus leaf",
+  "crop": "Citrus",
+  "kind": "healthy",
+  "summary": "No disease pattern recognised.",
+  "actions": [
+   "Water at the base and avoid wetting the leaves late in the day.",
+   "Prune dead twigs and keep the canopy open.",
+   "Check new leaf flushes for leaf miners and psyllids."
+  ],
+  "prevention": [],
+  "lookalikes": []
+ },
+ "citrus__leaf_curl": {
+  "title": "Leaf curl (citrus)",
+  "crop": "Citrus",
+  "kind": "disease",
+  "cause": "Usually sap-sucking insects (aphids, psyllids, mites); sometimes a virus or water stress.",
+  "signs": [
+   "Leaves curl, twist or cup",
+   "Distorted new growth",
+   "Sticky leaves and ants on the shoots"
+  ],
+  "actions": [
+   "Look under the leaves and on new shoots for small insects.",
+   "Wash off aphids with water and remove badly curled shoots.",
+   "If heavy, ask local extension about approved control."
+  ],
+  "prevention": [
+   "Check every new flush once a week",
+   "Avoid too much nitrogen fertiliser",
+   "Water steadily; do not let the tree dry out"
+  ],
+  "lookalikes": [
+   "citrus__greening",
+   "citrus__pest_damage"
+  ]
+ },
+ "citrus__melanose": {
+  "title": "Melanose (citrus)",
+  "crop": "Citrus",
+  "kind": "disease",
+  "cause": "Fungus (Diaporthe), lives in dead twigs and spreads by rain onto young leaves and fruit.",
+  "signs": [
+   "Small raised dark brown to black dots on leaves, rough like sandpaper",
+   "Dots may form lines or tear-drop streaks on fruit",
+   "Young leaves are most affected"
+  ],
+  "actions": [
+   "Prune out dead twigs and destroy them.",
+   "Keep the tree free of dead wood.",
+   "If severe, ask local extension which fungicide is approved."
+  ],
+  "prevention": [
+   "Remove dead wood every year",
+   "Protect young flush in wet weather",
+   "Avoid watering over the leaves"
+  ],
+  "lookalikes": [
+   "citrus__scab",
+   "citrus__black_spot"
+  ]
+ },
+ "citrus__pest_damage": {
+  "title": "Insect damage (citrus)",
+  "crop": "Citrus",
+  "kind": "disease",
+  "cause": "Insects such as leaf miners, caterpillars, thrips or mites. This is pest damage, not a disease.",
+  "signs": [
+   "Winding silvery tunnels in the leaf (leaf miner)",
+   "Holes and chewed edges",
+   "Curled, twisted young leaves"
+  ],
+  "actions": [
+   "Remove and destroy heavily damaged young leaves.",
+   "Look for insects on the new flush and under the leaves.",
+   "If heavy, ask local extension about approved control."
+  ],
+  "prevention": [
+   "Protect new flush early",
+   "Do not over-feed with nitrogen",
+   "Keep helpful insects such as ladybirds"
+  ],
+  "lookalikes": [
+   "citrus__leaf_curl",
+   "citrus__canker"
+  ]
+ },
+ "citrus__scab": {
+  "title": "Scab (citrus)",
+  "crop": "Citrus",
+  "kind": "disease",
+  "cause": "Fungus (Elsinoe), spreads in cool wet weather and attacks young leaves and fruit.",
+  "signs": [
+   "Raised corky wart-like bumps, pink-grey to brown, on leaves and fruit",
+   "Leaves twisted or distorted",
+   "Rough scabby patches on fruit"
+  ],
+  "actions": [
+   "Prune and destroy infected twigs.",
+   "Avoid watering over the leaves.",
+   "If severe, ask local extension which fungicide is approved."
+  ],
+  "prevention": [
+   "Clean planting stock",
+   "Protect young flush during wet weather",
+   "Remove dead twigs"
+  ],
+  "lookalikes": [
+   "citrus__melanose",
+   "citrus__canker"
+  ]
+ },
+ "hibiscus__healthy": {
+  "title": "Healthy hibiscus leaf",
+  "crop": "Hibiscus",
+  "kind": "healthy",
+  "summary": "No disease pattern recognised.",
+  "actions": [
+   "Water regularly, but let the top soil dry a little between waterings.",
+   "Give plenty of sun and prune to shape after flowering.",
+   "Check buds and the undersides of leaves weekly for aphids, mealybugs and whitefly."
+  ],
+  "prevention": [],
+  "lookalikes": []
+ },
+ "hibiscus__leaf_spot": {
+  "title": "Leaf spot (hibiscus)",
+  "crop": "Hibiscus",
+  "kind": "disease",
+  "cause": "Fungus or bacteria, favoured by wet leaves and humid weather. Public photos of hibiscus diseases are limited, so this result is less certain than for other plants.",
+  "signs": [
+   "Brown or dark spots, often with a yellow edge, on the leaves",
+   "Spots can join together",
+   "Yellow leaves that drop"
+  ],
+  "actions": [
+   "Remove spotted leaves and fallen leaves and destroy them.",
+   "Water at the base, not over the leaves.",
+   "If severe, ask local extension which fungicide is approved."
+  ],
+  "prevention": [
+   "Give plants space and sun",
+   "Water in the morning",
+   "Clear fallen leaves"
+  ],
+  "lookalikes": []
+ },
+ "money_plant__healthy": {
+  "title": "Healthy money plant leaf",
+  "crop": "Money plant",
+  "kind": "healthy",
+  "summary": "No disease pattern recognised.",
+  "actions": [
+   "Give bright, indirect light.",
+   "Water only when the top of the soil is dry.",
+   "Wipe dust off the leaves now and then."
+  ],
+  "prevention": [],
+  "lookalikes": []
+ },
+ "money_plant__unhealthy_leaf": {
+  "title": "Unhealthy leaf, cause not identified (money plant)",
+  "crop": "Money plant",
+  "kind": "disease",
+  "cause": "The leaf looks stressed or damaged, but the cause cannot be named from a photo. Common causes are too much or too little water, strong direct sun, poor drainage, pests, or a bacterial or fungal leaf spot.",
+  "signs": [
+   "Brown or black patches, spots or dry tips",
+   "Soft, mushy or wilting leaves",
+   "Crisp or curled leaf edges"
+  ],
+  "actions": [
+   "Check the soil: let it dry if it is soggy, and make sure the pot has a drainage hole.",
+   "Remove badly damaged leaves with clean scissors.",
+   "Look under the leaves for mealybugs and mites, and keep the plant out of harsh sun."
+  ],
+  "prevention": [
+   "Water only when the top 2 to 3 cm of soil is dry",
+   "Bright, indirect light",
+   "Use a pot with drainage and fresh soil"
+  ],
+  "lookalikes": [
+   "money_plant__yellow_leaf"
+  ]
+ },
+ "money_plant__yellow_leaf": {
+  "title": "Yellow leaf (money plant)",
+  "crop": "Money plant",
+  "kind": "disease",
+  "cause": "Usually overwatering and poor drainage, but also too little light, lack of nutrients, or just an old leaf. A yellow leaf is not always a disease.",
+  "signs": [
+   "The whole leaf or its edges turn pale yellow",
+   "Yellow leaves may drop",
+   "Soil may be wet for many days"
+  ],
+  "actions": [
+   "If the soil is soggy, let it dry and improve drainage.",
+   "Remove fully yellow leaves.",
+   "Move to bright, indirect light and feed lightly in the growing season."
+  ],
+  "prevention": [
+   "Do not water on a fixed day; check the soil first",
+   "Use a pot with drainage holes",
+   "Bright, indirect light"
+  ],
+  "lookalikes": [
+   "money_plant__unhealthy_leaf"
+  ]
+ }
+}

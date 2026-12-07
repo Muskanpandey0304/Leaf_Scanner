@@ -1,9 +1,9 @@
-"""Append strings from app/knowledge_run4.json that are not in i18n/strings_en.json; write i18n/new_en.txt (idx|text)."""
+"""Append strings from app/knowledge_run5.json that are not in i18n/strings_en.json; write i18n/new_en.txt (idx|text)."""
 import json
 from pathlib import Path
 R = Path(__file__).resolve().parent.parent
 en = json.loads((R / "i18n/strings_en.json").read_text(encoding="utf-8"))
-kb = json.loads((R / "app/knowledge_run4.json").read_text(encoding="utf-8"))
+kb = json.loads((R / "app/knowledge_run5.json").read_text(encoding="utf-8"))
 new = []
 def add(x):
     if x and x not in en and x not in new:

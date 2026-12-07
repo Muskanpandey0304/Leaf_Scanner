@@ -31,7 +31,7 @@ Bean
 
 Bell pepper
   - Bacterial spot (pepper) [B]
-  - Healthy pepper leaf [A]
+  - Healthy pepper leaf [B]
 
 Blueberry
   - Blueberry scorch virus [B]
@@ -68,11 +68,20 @@ Cherry
   - Powdery mildew (cherry) [B]
 
 Citrus
+  - Algal leaf spot (citrus) [B]
+  - Anthracnose (citrus) [B]
+  - Bacterial blight (citrus) [B]
+  - Black spot (citrus) [A]
   - Citrus canker [A]
-  - Citrus greening (HLB) [A]
+  - Citrus greening (HLB) [B]
+  - Healthy citrus leaf [A]
+  - Insect damage (citrus) [B]
+  - Leaf curl (citrus) [B]
+  - Melanose (citrus) [B]
+  - Scab (citrus) [B]
 
 Coffee
-  - Brown eye spot (coffee) [A]
+  - Brown eye spot (coffee) [B]
   - Coffee leaf rust [A]
   - Healthy coffee leaf [A]
   - Leaf miner damage (coffee) [B]
@@ -113,14 +122,33 @@ Grape
   - Grapevine leafroll disease [B]
   - Healthy grape leaf [A]
 
+Hibiscus
+  - Healthy hibiscus leaf [B]
+  - Leaf spot (hibiscus) [B]
+
 Lettuce
   - Downy mildew (lettuce) [B]
   - Healthy lettuce leaf [A]
   - Lettuce mosaic virus [B]
 
+Mango
+  - Anthracnose (mango) [A]
+  - Bacterial canker (mango) [A]
+  - Die-back (mango) [A]
+  - Gall midge damage (mango) [A]
+  - Healthy mango leaf [A]
+  - Leaf-cutting weevil damage (mango) [A]
+  - Powdery mildew (mango) [A]
+  - Sooty mould (mango) [A]
+
 Maple
   - Healthy maple leaf [A]
   - Tar spot (maple) [A]
+
+Money plant
+  - Healthy money plant leaf [B]
+  - Unhealthy leaf, cause not identified (money plant) [B]
+  - Yellow leaf (money plant) [B]
 
 Peach
   - Bacterial spot (peach) [C]
@@ -140,9 +168,18 @@ Raspberry
   - Healthy raspberry leaf [A]
 
 Rice
-  - Healthy rice leaf [B]
-  - Rice blast [B]
+  - Healthy rice leaf [A]
+  - Rice blast [A]
   - Sheath blight (rice) [A]
+
+Rose
+  - Black spot (rose) [B]
+  - Downy mildew (rose) [B]
+  - Healthy rose leaf [B]
+  - Insect damage (rose) [B]
+  - Mosaic virus (rose) [B]
+  - Powdery mildew (rose) [B]
+  - Rust (rose) [B]
 
 Soybean
   - Bacterial blight (soybean) [B]
