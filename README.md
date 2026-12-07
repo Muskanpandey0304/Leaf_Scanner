@@ -16,18 +16,20 @@ The app covers **38 plants and 155 conditions** (119 diseases and pests, and 36 
 ## Features
 
 - **Scan with the camera or pick from the gallery.** The app shows one clear result: the condition, the plant and a confidence level (High / Medium / Low).
-- **Practical advice** for each condition: what it looks like, what to do, how to prevent it and what causes it. It also lists lookalike diseases that are easy to confuse with it.
+- **Practical advice** for each condition: what causes it, what to do, how to prevent it and what it looks like. It also lists lookalike diseases that are easy to confuse with it.
 - **Honest about uncertainty:**
   - At 70% confidence or more the heading is the disease name. Below 70% it says *"Likely"*, and below 50% *"Uncertain, maybe"*.
   - Leaves from plants the app does not know get *"Not sure what type of leaf this is"* instead of a made-up answer.
   - A leaf that clearly looks diseased but matches no disease the app can name is reported as diseased but not identified, with advice to show it to an agriculture officer.
 - **Treatment checklist.** Tick off each step as you do it.
-- **Three languages.** English, Hindi and Marathi, using common local disease names (for example भुरी, केवडा, तांबेरा, करपा).
+- **Three languages.** English, Hindi and Marathi, using common local disease names (for example भुरी, केवडा, तांबेरा, करपा). You can switch language right on the result screen.
 - **Reads the result aloud.** A Listen button speaks the result and advice in English, Hindi or Marathi using the phone's own text-to-speech voice (works offline once the voice is installed). A voice button lets you choose between the voices on the phone.
 - **Leaf Academy.** Five short games that teach how to spot diseases: Beat the AI, Listen and Find, Healthy or Sick?, Zoom Mystery and Memory Match, with leaderboards.
 - **Leaf-dex.** A collection that fills up as you scan different leaves.
 - **Sample leaves.** Try the app without a leaf at hand, using photos that were never used to train it.
+- **Animations.** The app opens with a short story of a leaf getting well, and a scanning line sweeps the photo while it is checked.
 - **Dark and light themes.**
+- **Fresh start.** One button clears the saved scans and the Leaf-dex (and, if you choose, the leaderboards) for the next person.
 - **Works offline.** The model runs on the phone. Photos are never uploaded.
 - **Scan history and feedback.** Mark each result right or wrong, which helps decide what to improve next.
 
